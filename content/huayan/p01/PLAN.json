@@ -20,6 +20,7 @@
    "coverage": "quoted",
    "quoted_by": [
     "pages/amtj/amtj2",
+    "pages/dayi_all/2024dy/2024dywd/2.dy-2024-9-21-",
     "pages/huayan28/28jiang18",
     "pages/huayan28/28jiang20",
     "pages/huayan28/28jiang21",
@@ -322,8 +323,10 @@
     }
    ],
    "chars": 700,
-   "coverage": "pin",
-   "quoted_by": []
+   "coverage": "quoted",
+   "quoted_by": [
+    "pages/huayan70/jiangyi5"
+   ]
   },
   {
    "seg": "p01-s011",

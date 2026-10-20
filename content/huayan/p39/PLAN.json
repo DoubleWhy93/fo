@@ -420,8 +420,10 @@
     }
    ],
    "chars": 507,
-   "coverage": "pin",
-   "quoted_by": []
+   "coverage": "quoted",
+   "quoted_by": [
+    "pages/huayan70/jiangyi42"
+   ]
   },
   {
    "seg": "p39-s022",
@@ -433,8 +435,10 @@
     }
    ],
    "chars": 1184,
-   "coverage": "pin",
-   "quoted_by": []
+   "coverage": "quoted",
+   "quoted_by": [
+    "pages/huayan70/jiangyi42"
+   ]
   },
   {
    "seg": "p39-s023",
@@ -796,6 +800,8 @@
    "chars": 761,
    "coverage": "quoted",
    "quoted_by": [
+    "pages/dayi_all/2018-2022dy/flWORD/hyxf/60.zzwlhdjdjx-qwgjxjycbm",
+    "pages/dayi_all/2018-2022dy/flWORD/hyxf/64.zylsswmf-szytessxsdyswm",
     "pages/huayan70/jiangyi46",
     "pages/huayan70/jiangyi47"
    ]
@@ -844,6 +850,7 @@
    "quoted_by": [
     "pages/huayan70/jiangyi47",
     "pages/huayan70/jiangyi48",
+    "pages/huayan70/jiangyi50",
     "pages/huayan70/jiangyi69"
    ]
   },
@@ -1000,6 +1007,7 @@
    "chars": 797,
    "coverage": "quoted",
    "quoted_by": [
+    "pages/huayan70/jiangyi49",
     "pages/huayan70/jiangyi50",
     "pages/huayan70/jiangyi60",
     "pages/zongshi/zs7-18"
@@ -1122,8 +1130,10 @@
     }
    ],
    "chars": 658,
-   "coverage": "pin",
-   "quoted_by": []
+   "coverage": "quoted",
+   "quoted_by": [
+    "pages/huayan70/jiangyi51"
+   ]
   },
   {
    "seg": "p39-s048",
@@ -1217,6 +1227,7 @@
    "chars": 751,
    "coverage": "quoted",
    "quoted_by": [
+    "pages/dayi_all/2018-2022dy/flWORD/hyxf/60.zzwlhdjdjx-qwgjxjycbm",
     "pages/huayan70/jiangyi51",
     "pages/huayan70/jiangyi52"
    ]
@@ -1522,6 +1533,7 @@
     "pages/huayan70/jiangyi53",
     "pages/huayan70/jiangyi59",
     "pages/huayan70/jiangyi64",
+    "pages/huayan70/jiangyi66",
     "pages/huayan70/jiangyi70"
    ]
   },
@@ -1867,7 +1879,8 @@
    "chars": 732,
    "coverage": "quoted",
    "quoted_by": [
-    "pages/dayi_all/2018-2022dy/flWORD/hyxf/68.hw-wydsszsssbsx--wsmyzch"
+    "pages/dayi_all/2018-2022dy/flWORD/hyxf/68.hw-wydsszsssbsx--wsmyzch",
+    "pages/huayan70/jiangyi53"
    ]
   },
   {
@@ -2135,6 +2148,7 @@
    "chars": 732,
    "coverage": "quoted",
    "quoted_by": [
+    "pages/huayan70/jiangyi31",
     "pages/huayan70/jiangyi54",
     "pages/huayan70/jiangyi55"
    ]
@@ -2943,8 +2957,10 @@
     }
    ],
    "chars": 686,
-   "coverage": "pin",
-   "quoted_by": []
+   "coverage": "quoted",
+   "quoted_by": [
+    "pages/huayan70/jiangyi59"
+   ]
   },
   {
    "seg": "p39-s098",
@@ -3307,8 +3323,10 @@
     }
    ],
    "chars": 497,
-   "coverage": "pin",
-   "quoted_by": []
+   "coverage": "quoted",
+   "quoted_by": [
+    "pages/huayan70/jiangyi61"
+   ]
   },
   {
    "seg": "p39-s108",
@@ -3380,6 +3398,7 @@
    "chars": 607,
    "coverage": "quoted",
    "quoted_by": [
+    "pages/huayan70/jiangyi61",
     "pages/zongshi/zs7-18"
    ]
   },
@@ -4579,8 +4598,10 @@
     }
    ],
    "chars": 646,
-   "coverage": "pin",
-   "quoted_by": []
+   "coverage": "quoted",
+   "quoted_by": [
+    "pages/huayan70/jiangyi64"
+   ]
   },
   {
    "seg": "p39-s142",
@@ -4849,8 +4870,10 @@
     }
    ],
    "chars": 991,
-   "coverage": "pin",
-   "quoted_by": []
+   "coverage": "quoted",
+   "quoted_by": [
+    "pages/huayan70/jiangyi65"
+   ]
   },
   {
    "seg": "p39-s154",
@@ -4862,8 +4885,10 @@
     }
    ],
    "chars": 282,
-   "coverage": "pin",
-   "quoted_by": []
+   "coverage": "quoted",
+   "quoted_by": [
+    "pages/huayan70/jiangyi65"
+   ]
   },
   {
    "seg": "p39-s155",
@@ -4893,8 +4918,10 @@
     }
    ],
    "chars": 672,
-   "coverage": "pin",
-   "quoted_by": []
+   "coverage": "quoted",
+   "quoted_by": [
+    "pages/huayan70/jiangyi65"
+   ]
   },
   {
    "seg": "p39-s157",
@@ -4936,8 +4963,10 @@
     }
    ],
    "chars": 632,
-   "coverage": "pin",
-   "quoted_by": []
+   "coverage": "quoted",
+   "quoted_by": [
+    "pages/huayan70/jiangyi65"
+   ]
   },
   {
    "seg": "p39-s159",
@@ -4954,8 +4983,10 @@
     }
    ],
    "chars": 765,
-   "coverage": "pin",
-   "quoted_by": []
+   "coverage": "quoted",
+   "quoted_by": [
+    "pages/huayan70/jiangyi65"
+   ]
   },
   {
    "seg": "p39-s160",
@@ -5144,8 +5175,10 @@
     }
    ],
    "chars": 136,
-   "coverage": "pin",
-   "quoted_by": []
+   "coverage": "quoted",
+   "quoted_by": [
+    "pages/huayan70/jiangyi65"
+   ]
   },
   {
    "seg": "p39-s166",
@@ -5336,8 +5369,10 @@
     }
    ],
    "chars": 710,
-   "coverage": "pin",
-   "quoted_by": []
+   "coverage": "quoted",
+   "quoted_by": [
+    "pages/huayan70/jiangyi65"
+   ]
   },
   {
    "seg": "p39-s172",
@@ -5354,8 +5389,10 @@
     }
    ],
    "chars": 786,
-   "coverage": "pin",
-   "quoted_by": []
+   "coverage": "quoted",
+   "quoted_by": [
+    "pages/huayan70/jiangyi65"
+   ]
   },
   {
    "seg": "p39-s173",
@@ -5607,8 +5644,10 @@
     }
    ],
    "chars": 454,
-   "coverage": "pin",
-   "quoted_by": []
+   "coverage": "quoted",
+   "quoted_by": [
+    "pages/huayan70/jiangyi66"
+   ]
   },
   {
    "seg": "p39-s184",
@@ -5665,8 +5704,10 @@
     }
    ],
    "chars": 718,
-   "coverage": "pin",
-   "quoted_by": []
+   "coverage": "quoted",
+   "quoted_by": [
+    "pages/huayan70/jiangyi66"
+   ]
   },
   {
    "seg": "p39-s186",
@@ -5962,8 +6003,10 @@
     }
    ],
    "chars": 780,
-   "coverage": "pin",
-   "quoted_by": []
+   "coverage": "quoted",
+   "quoted_by": [
+    "pages/huayan70/jiangyi66"
+   ]
   },
   {
    "seg": "p39-s195",
@@ -6025,8 +6068,10 @@
     }
    ],
    "chars": 740,
-   "coverage": "pin",
-   "quoted_by": []
+   "coverage": "quoted",
+   "quoted_by": [
+    "pages/huayan70/jiangyi66"
+   ]
   },
   {
    "seg": "p39-s197",
@@ -6106,8 +6151,10 @@
     }
    ],
    "chars": 633,
-   "coverage": "pin",
-   "quoted_by": []
+   "coverage": "quoted",
+   "quoted_by": [
+    "pages/huayan70/jiangyi66"
+   ]
   },
   {
    "seg": "p39-s199",
@@ -6763,6 +6810,7 @@
    "chars": 728,
    "coverage": "quoted",
    "quoted_by": [
+    "pages/huayan70/jiangyi67",
     "pages/huayan70/jiangyi68"
    ]
   },
@@ -6934,6 +6982,7 @@
    "chars": 125,
    "coverage": "quoted",
    "quoted_by": [
+    "pages/huayan70/jiangyi68",
     "pages/zongshi/zs7-29"
    ]
   },
@@ -8862,8 +8911,10 @@
     }
    ],
    "chars": 1190,
-   "coverage": "pin",
-   "quoted_by": []
+   "coverage": "quoted",
+   "quoted_by": [
+    "pages/huayan70/jiangyi70"
+   ]
   },
   {
    "seg": "p39-s284",

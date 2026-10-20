@@ -27,8 +27,10 @@
     }
    ],
    "chars": 675,
-   "coverage": "pin",
-   "quoted_by": []
+   "coverage": "quoted",
+   "quoted_by": [
+    "pages/huayan70/jiangyi18"
+   ]
   },
   {
    "seg": "p18-s002",
