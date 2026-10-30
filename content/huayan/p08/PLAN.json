@@ -43,8 +43,10 @@
     }
    ],
    "chars": 757,
-   "coverage": "pin",
-   "quoted_by": []
+   "coverage": "quoted",
+   "quoted_by": [
+    "pages/shixin/shixin6"
+   ]
   },
   {
    "seg": "p08-s003",

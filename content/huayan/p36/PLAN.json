@@ -29,7 +29,8 @@
    "chars": 986,
    "coverage": "quoted",
    "quoted_by": [
-    "pages/huayan70/jiangyi37"
+    "pages/huayan70/jiangyi37",
+    "pages/huayan70/jiangyi38"
    ]
   },
   {
@@ -94,6 +95,7 @@
    "chars": 796,
    "coverage": "quoted",
    "quoted_by": [
+    "pages/huayan70/jiangyi37",
     "pages/huayan70/jiangyi38",
     "pages/shixin/shixin14",
     "pages/zongshi/zs4-16"

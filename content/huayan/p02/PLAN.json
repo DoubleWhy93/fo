@@ -159,8 +159,10 @@
     }
    ],
    "chars": 829,
-   "coverage": "pin",
-   "quoted_by": []
+   "coverage": "quoted",
+   "quoted_by": [
+    "pages/huayan70/jiangyi6"
+   ]
   },
   {
    "seg": "p02-s009",
@@ -190,9 +192,14 @@
    "coverage": "quoted",
    "quoted_by": [
     "pages/huayan28/28jiang21",
+    "pages/huayan70/jiangyi24",
+    "pages/huayan70/jiangyi26",
+    "pages/huayan70/jiangyi31",
+    "pages/huayan70/jiangyi49",
     "pages/huayan70/jiangyi60",
     "pages/shixin/shixin2",
     "pages/shixin/shixin7",
+    "pages/shixin/shixin8",
     "pages/zongshi/zs5-02",
     "pages/zongshi/zs5-10"
    ]

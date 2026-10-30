@@ -25,6 +25,7 @@
     "pages/huayan28/28jiang20",
     "pages/huayan28/28jiang21",
     "pages/huayan70/jiangyi1",
+    "pages/huayan70/jiangyi2",
     "pages/huayan70/jiangyi27",
     "pages/huayan70/jiangyi3",
     "pages/huayan70/jiangyi7",
@@ -1461,7 +1462,9 @@
    "chars": 435,
    "coverage": "quoted",
    "quoted_by": [
+    "pages/huayan70/jiangyi20",
     "pages/huayan70/jiangyi37",
+    "pages/huayan70/jiangyi38",
     "pages/huayan70/jiangyi5",
     "pages/huayan70/jiangyi67",
     "pages/shixin/shixin14",

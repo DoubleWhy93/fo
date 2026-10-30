@@ -47,11 +47,11 @@ for f in glob.glob("kb/digests/**/*.json", recursive=True):
     for pin, why in hit.items():
         cov_pins[str(pin)]["pages"].append({"id": did, "why": why})
     quotes = [r.get("quote", "") for r in d.get("sutra_refs", [])] + [t.get("quote", "") for t in d.get("teachings", [])]
-    # the lecture pages also mark the sutra text they read out with 【】: count each sentence of those as a quote too
+    # the lecture pages also mark the sutra text they read out with 【】 or 『』: count each sentence of those as a quote too
     src = f"kb/sources/{did}.md"
     try:
-        for blk in re.findall(r"【([^】]{12,})】", open(src, encoding="utf8").read()):
-            quotes += [s for s in re.split(r"(?<=[。！？；])", blk) if len(fold(s)) >= 12]
+        for a, b in re.findall(r"【([^】]{12,})】|『([^』]{12,})』", open(src, encoding="utf8").read()):
+            quotes += [s for s in re.split(r"(?<=[。！？；])", a or b) if len(fold(s)) >= 12]
     except FileNotFoundError:
         pass
     for q in quotes:

@@ -33,6 +33,7 @@
     "pages/huayan28/28jiang21",
     "pages/huayan70/jiangyi13",
     "pages/huayan70/jiangyi21",
+    "pages/swxf/shizhu3",
     "pages/swxf/shizhu4",
     "pages/zongshi/zs2-10"
    ]
@@ -232,6 +233,7 @@
    "coverage": "quoted",
    "quoted_by": [
     "pages/huayan70/jiangyi16",
+    "pages/huayan70/jiangyi38",
     "pages/swxf/shizhu5"
    ]
   }

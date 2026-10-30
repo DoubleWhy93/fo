@@ -38,8 +38,10 @@
     }
    ],
    "chars": 708,
-   "coverage": "pin",
-   "quoted_by": []
+   "coverage": "quoted",
+   "quoted_by": [
+    "pages/huayan70/jiangyi37"
+   ]
   },
   {
    "seg": "p35-s003",
