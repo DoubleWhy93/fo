@@ -7,7 +7,7 @@ description: Write easy-to-read 白话 pages for 《大方广佛华严经》 (80
 
 The site has a 华严经 section (`site/huayan/`) built from `content/huayan/`. The sutra is split into 39 品 and
 1,020 段 (`content/huayan/pNN/PLAN.json`). Each 段 gets one page: 这一段在讲什么 → 经文 / 白话 / 它在说什么 → 词语 →
-再深一点 → 想一想.
+再深一点.
 The full rules are in `content/huayan/SPEC.md`; the voice and depth to match are in the exemplar
 `content/huayan/p11/p11-s002.json`. Read both before writing anything.
 
@@ -16,7 +16,8 @@ The full rules are in `content/huayan/SPEC.md`; the voice and depth to match are
 - Every sentence of the sutra is translated, in order; nothing is skipped or summarised away.
 - Short sentences, everyday words, one idea per paragraph, talk to "你". Warm, clear, never flippant.
 - **Easy never means invented.** The 白话 is literal meaning only. Interpretation comes only from the knowledge base,
-  attributed (讲者说 / 《总释》说 / 答疑中) and backed by a verbatim quote. Where the KB is silent, say so.
+  attributed (讲者说 / 《总释》说 / 答疑中) and backed by a verbatim quote. Where the KB is silent, infer from the
+  lecturer's own general principles (`basis: "infer"`, SPEC v3 推断), quoting the principle and labelled 推断 — never as his words.
 
 ## Workflow (one 段)
 1. Pick the 段: given by the user, or `python -I scripts/huayan_todo.py <pin> <n>` for the next undone ones
@@ -30,7 +31,7 @@ The full rules are in `content/huayan/SPEC.md`; the voice and depth to match are
    `gist` (这一段在讲什么 — the big idea in plain words, top of page) · `plain[].t` (literal 白话 of every line) ·
    `plain[].meaning` (它在说什么 — under every chunk; `kb` = the lecturer's reading + quote, `story` = its role in the
    passage when the KB is silent) · `terms` (kb + quote / word = everyday meaning) · `reading` (再深一点 — extra depth
-   only: quoted 1–4 sections / pin 0–3 / none 0) · `think` · `unsure`.
+   only: quoted 1–4 sections / pin 0–3 / none 0) · `unsure`. Do not write `think` (想一想 was dropped).
 4. Verify: `python -I scripts/verify_huayan.py content/huayan/pNN/<seg>.json` → 0 errors. Fix and re-run.
 5. When a batch is done: `python -I scripts/build_site.py` rebuilds the site (progress badges update automatically).
 

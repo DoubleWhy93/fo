@@ -42,6 +42,33 @@ Get your evidence with `python -I scripts/huayan_context.py <seg> <out.md>` and 
 Never fill gaps with outside Buddhist knowledge. A lecturer's reading is "讲者的读法", not "经文的意思" — but say it
 plainly and confidently where the KB supports it; the reader came to understand, not to read disclaimers.
 
+## v3 (2026-11): 推断 — inferred readings where the lectures are silent
+User request: where the KB does not read these lines, **infer** a reading from the lecturer's own ideas, so the reader
+is not left with only a literal translation. An inference is a third kind of meaning, `"basis": "infer"`, and the site
+shows it with a 推断 label. It must never pass as the lecturer's words.
+
+What an inference is: applying something the lecturer states **in general form elsewhere** to these lines. Good bases:
+- his reading of the stage/assembly this 品 belongs to (what 十回向位、十地位、等觉位… practice is, per the lectures),
+  his reading of the 品 as a whole (bundle §2–§3), or of a recurring formula / structure he explains elsewhere;
+- a decoding rule he gives as general (e.g. what "菩萨当作如是思惟" means, what 光明 / 放光 / 方位 / 法数 stand for,
+  what "菩萨" is) — only rules he states as general, not a one-off reading of another passage;
+- a definition on a concept card (bundle §4) applied to the word as it appears here.
+
+Rules:
+- Use `kb` whenever the KB reads these lines; use `infer` only for the gaps. Do not contradict a `kb` reading.
+- ≥1 verbatim quote of the **principle** you apply (from the page that states it). Name the principle in the text:
+  "按讲者对十回向位的说法（……），这里可以理解为……". Hedge in proportion: "可以理解为"、"大概是在说"、"顺着这个思路".
+- Not allowed: meanings for a name / number / image the lecturer never decodes; outside commentary (法藏、澄观、李通玄…)
+  unless the KB quotes it; doctrine of your own. If an inference would be a stretch, use `story` — not every chunk
+  needs one. Never write "讲者说 / 讲稿说" in front of an inference.
+- `gist`: may include an inferred reading; then set `"infer": true`, include the principle quote(s), and put the word
+  "推断" in the text where the inference starts.
+- `terms`: `"basis": "infer"` allowed (≤260 chars, ≥1 principle quote).
+- `reading`: coverage `pin` / `none` may add **one** section `{"basis": "infer", "head": "推断：…", "paras": [...]}`
+  (1–3 paras, each quoted). It counts toward the `pin` limit (0–3); for `none` it is the only section allowed.
+  Coverage `quoted`: sections stay `kb` only.
+- Use one consistent reading of a recurring formula across neighbouring 段 (e.g. the 回向 formula in 品 25).
+
 ## Style (the whole point)
 - Simplified Chinese, short sentences, one idea per paragraph, explain a word before using it, talk to "你".
 - Concrete before abstract: lead with the lecturer's own pictures and examples (the child asking "这是什么", the apple…).
@@ -55,20 +82,20 @@ plainly and confidently where the KB supports it; the reader came to understand,
   "seg": "p11-s002",
   "title": "plain, curious title (<=30 chars)",
   "hook": "1-2 sentences that make the reader want to read on (<=160)",
-  "gist": {"t": "这一段在讲什么: 3-6 plain sentences (<=420)", "quotes": [{"q": "verbatim Traditional", "src": "pages/…"}]},
+  "gist": {"t": "这一段在讲什么: 3-6 plain sentences (<=420)", "infer": "true if it contains an inferred reading", "quotes": [{"q": "verbatim Traditional", "src": "pages/…"}]},
   "plain": [ {"id": "<chunk id from PLAN, every one, in order>", "t": "白话 of that chunk",
-              "meaning": {"basis": "kb|story", "t": "它在说什么 (<=320)", "quotes": [{"q": "...", "src": "..."}]}} ],
-  "terms": [ {"term": "<=16", "basis": "kb|word", "plain": "<=260 (word: <=60)", "quotes": [...]} ],
+              "meaning": {"basis": "kb|story|infer", "t": "它在说什么 (<=320)", "quotes": [{"q": "...", "src": "..."}]}} ],
+  "terms": [ {"term": "<=16", "basis": "kb|word|infer", "plain": "<=260 (word: <=60)", "quotes": [...]} ],
   "reading": {
     "coverage": "quoted|pin|none   (copy from PLAN)",
     "sections": [ {"head": "<=28", "paras": [ {"t": "one idea, plain, attributed (<=320)", "quotes": [...]} ]} ]
   },
-  "think": ["2-4 open questions a reader can think about from the passage or their own life？"],
+  "think": "OMIT. (2026-11: dropped — readers found these life-advice questions preachy and skipped them; the site no longer shows them.)",
   "unsure": ["0-4 things left open: uncertain wording, lines the KB does not explain, sources that differ (<=150 each)"]
 }
 ```
 Limits: each `plain[].t` ≥ 0.6× and ≤ 3× the chunk's length; every chunk has a `meaning`; `gist` needs ≥1 quote unless
-coverage is `none`; `terms` 2–6; `reading.sections` 1–4 for quoted, 0–3 for pin, 0 for none; 1–5 `paras` per section;
+coverage is `none`; `terms` 2–6; no `think`; `reading.sections` 1–4 for quoted, 0–3 for pin, 0 for none; 1–5 `paras` per section;
 every `reading` para, every `kb` meaning and every `kb` term has ≥1 quote; quotes ≤150 chars, verbatim from the page
 named in `src` (an id in `kb/manifest.json`; sutra lines are quoted from the lecture page that quotes them, not from
 CBETA). `think` questions must not assert doctrine.

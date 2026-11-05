@@ -20,7 +20,14 @@ Non-negotiable:
 - Translate every sentence and list item of the 段 into plain modern Chinese (`plain[].t`, literal), AND say what it
   is about: `gist` at the top and a `meaning` under every chunk. A reader must finish knowing what the passage means.
 - Interpretation only from the knowledge base, attributed, each paragraph with a verbatim quote from the page in `src`.
-  No outside Buddhist knowledge, no symbolism the sources do not state. If the KB is silent, say so in `unsure`.
+  No outside Buddhist knowledge, no symbolism the sources do not state.
+- Where the KB does not read these lines, INFER a reading from the lecturer's own general principles (SPEC "v3 推断"):
+  `basis: "infer"`, quote the principle you apply, name it in the text ("按讲者对……的说法，这里可以理解为……"), hedge.
+  Never present an inference as 讲者说; never decode a name/number/image he never decodes — use `story` instead.
+  Prefer bases: the lectures' reading of this 品's stage/assembly, of the 品 as a whole, recurring formulas he
+  explains, general decoding rules he states, concept-card definitions. Keep one reading of a recurring formula
+  across your 段.
+- Do not write `think` (想一想 was dropped from the site).
 - Keep neighbouring 段 consistent (same names, same renderings of recurring formulas).
 - Read files as UTF-8 via Python or the Read tool; the Windows console garbles Chinese.
 - Edit only your own page files. Do not edit PLAN files, sources, digests, cards or scripts.
