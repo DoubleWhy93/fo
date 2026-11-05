@@ -1,0 +1,86 @@
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>对读 · 华严讲稿学习站</title><style>:root{--bg:#fffaf1;--fg:#2a2520;--mute:#7b6f62;--acc:#b0542a;--card:#fff;--line:#eadfce;--soft:#fbeedb;--sutra:#eef4e6;--think:#e8f0f8}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1916;--fg:#efe8dc;--mute:#a99d8d;--acc:#f0a678;--card:#26221e;--line:#3b342c;--soft:#2c2620;--sutra:#222a20;--think:#202a34}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:19px/1.9 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:40rem;margin:0 auto;padding:1.6rem 1.1rem 4rem}
+nav.top{font-size:.88rem;color:var(--mute);display:flex;justify-content:space-between;gap:1rem}a{color:var(--acc)}
+h1{font-size:1.7rem;line-height:1.4;margin:.6em 0 .3em}.hook{font-size:1.15rem;color:var(--fg);margin:.2em 0 1.2em}
+h2{font-size:1.1rem;margin:2.2em 0 .6em;color:var(--acc);letter-spacing:.04em}
+h3{font-size:1rem;margin:1.6em 0 .4em}
+.sutra{background:var(--sutra);border:1px solid var(--line);border-radius:12px;padding:.8rem 1.1rem;margin:1rem 0}
+.sutra .cap{font-size:.78rem;color:var(--mute);margin:0 0 .3rem}.sutra p{margin:.4em 0;font-size:1rem;line-height:1.85}
+.surface{border-left:4px solid var(--line);padding:.2rem 1rem;margin:1rem 0;color:var(--fg)}
+.surface .lab{display:block;font-size:.78rem;color:var(--mute);letter-spacing:.06em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.8rem 1.1rem;margin:.9rem 0}
+.card b{display:block;color:var(--acc);font-size:1.02rem;margin-bottom:.1rem}.card p{margin:.2rem 0}
+details{margin-top:.5rem;font-size:.9rem;color:var(--mute)}summary{cursor:pointer}
+q.orig{quotes:"「" "」";font-style:normal;display:block;margin:.3rem 0;padding:.4rem .7rem;background:var(--soft);border-radius:8px;color:var(--fg);line-height:1.7}
+.src{font-size:.75rem;color:var(--mute)}
+.story{background:var(--soft);border-radius:14px;padding:.9rem 1.2rem;margin:1rem 0}.story b{color:var(--acc)}
+.think{background:var(--think);border-radius:14px;padding:.8rem 1.2rem;margin:1rem 0}.think li{margin:.5rem 0}
+.pause{background:var(--think);border-radius:10px;padding:.5rem .9rem;margin:1rem 0;font-size:.95rem}
+.mis .w{color:var(--mute);margin:.1rem 0}.mis .r{margin:.2rem 0}
+.take{font-size:1.2rem;font-weight:600;text-align:center;margin:2.2rem 0 1rem;line-height:1.6}
+.unsure{font-size:.9rem;color:var(--mute);border-top:1px dashed var(--line);margin-top:2rem;padding-top:.6rem}
+.cov{border:1px dashed var(--acc);border-radius:10px;padding:.5rem .9rem;margin:1rem 0;font-size:.9rem}
+.pager{display:flex;justify-content:space-between;gap:1rem;margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.95rem}
+.more{font-size:.9rem;margin-top:1.5rem}
+ol.toc{list-style:none;padding:0}ol.toc li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.7rem 1rem;margin:.8rem 0}
+ol.toc .h{display:block;font-size:.9rem;color:var(--mute);margin-top:.15rem;line-height:1.6}
+.note{font-size:.8rem;color:var(--mute);margin-top:2rem}
+.jz{border:1px solid var(--acc);border-left:5px solid var(--acc);border-radius:10px;padding:.6rem 1rem;margin:1rem 0;font-size:.95rem;background:var(--card)}
+.jz b{color:var(--acc)}.jz p{margin:.3rem 0}.jz .w{color:var(--mute)}.jz .src{display:block}
+.who{display:inline-block;font-size:.75rem;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:0 .6rem;margin:0 0 .4rem;letter-spacing:.04em}
+.trad{background:var(--sutra);border-radius:14px;padding:.4rem 1.2rem .8rem;margin:1rem 0}
+.mine{border-left:4px solid var(--think);padding:.1rem 1rem;margin:1rem 0}
+table.cmp{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.6;margin:.8rem 0}
+table.cmp th,table.cmp td{border-bottom:1px solid var(--line);padding:.45rem .4rem;text-align:left;vertical-align:top}
+table.cmp th{color:var(--mute);font-weight:600}table.cmp td:first-child{color:var(--acc);white-space:nowrap}
+.grade{display:inline-block;min-width:1.8em;text-align:center;border-radius:6px;padding:0 .35rem;margin-right:.4rem;font-weight:700;color:#fff}
+.g强{background:#4f7a3a}.g中{background:#b08a2a}.g弱{background:#a8473a}
+.jzbar{border:1px dashed var(--acc);border-radius:10px;padding:.45rem .9rem;margin:1rem 0;font-size:.88rem;color:var(--mute)}
+.gbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:1rem;align-items:center;
+justify-content:space-between;flex-wrap:wrap;padding:.5rem 1.2rem;font:15px/1.5 "Noto Sans SC","PingFang SC",sans-serif}
+.gbar .brand{font-weight:700;text-decoration:none;color:var(--fg)}.gbar nav a{margin-left:.85rem;white-space:nowrap;text-decoration:none;color:var(--acc)}
+.gbar nav a.on{font-weight:700;border-bottom:2px solid var(--acc)}
+.crumb{font-size:.88rem;color:var(--mute);margin:.2rem 0 .6rem}.crumb a{color:var(--mute)}
+.hero{padding:1.6rem 0 .4rem}.hero h1{font-size:2.2rem}.hero p{font-size:1.15rem;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.9rem;margin:1rem 0}
+.tile{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.9rem 1.1rem;text-decoration:none;color:var(--fg)}
+.tile b{color:var(--acc);display:block;font-size:1.1rem}.tile span{font-size:.92rem;color:var(--mute)}
+.tile:hover{border-color:var(--acc)}
+table.idx{width:100%;border-collapse:collapse;font-size:.97rem}table.idx td,table.idx th{border-bottom:1px solid var(--line);padding:.45rem .4rem;text-align:left;vertical-align:top}
+.chips a,.chips span.c{display:inline-block;margin:.15rem .3rem .15rem 0;padding:.05rem .6rem;border:1px solid var(--line);border-radius:99px;text-decoration:none;font-size:.9rem}
+.tension{background:var(--card);border:1px dashed var(--acc);border-radius:8px;padding:.7rem 1rem;margin:1rem 0}
+input#q{width:100%;padding:.6rem .8rem;font-size:1rem;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+.conf{font-size:.8rem;color:var(--mute)}.card-sum{font-size:1.1rem}
+.orig-desc{margin:1rem 0;padding:.8rem 1.1rem;border-left:4px solid var(--acc);background:var(--soft);border-radius:6px;font-size:1rem}
+.orig-desc .src{display:block;font-size:.8rem;color:var(--mute);margin-top:.4rem}
+ol.toc li.grp{background:none;border:none;padding:0;margin:1.2rem 0 .2rem;color:var(--acc)}
+.ev{position:relative;display:inline-block;font:12px/1.6 "Noto Sans SC","PingFang SC",sans-serif;color:var(--acc);border:1px solid var(--line);
+border-radius:99px;padding:0 .5rem;margin-left:.35rem;cursor:pointer;vertical-align:.12em;user-select:none}
+.ev:hover,.ev.open{border-color:var(--acc)}
+.ev-pop{display:none;position:absolute;z-index:20;left:0;top:1.9em;width:min(30rem,80vw);background:var(--card);border:1px solid var(--acc);
+border-radius:8px;padding:.6rem .85rem;font:16px/1.75 "Noto Serif SC","Songti SC",serif;color:var(--fg);box-shadow:0 6px 20px rgba(0,0,0,.15);cursor:auto;user-select:text}
+.ev-pop span.q{display:block;margin:.2rem 0}.ev-pop span.q::before{content:"「"}.ev-pop span.q::after{content:"」"}
+.ev-pop small{display:block;font-size:.78rem;color:var(--mute);margin-bottom:.3rem}
+@media (hover:hover){.ev:hover .ev-pop{display:block}}
+.ev.open .ev-pop{display:block}
+@media (max-width:640px){.ev{position:static}.ev-pop{left:1rem;right:1rem;width:auto}}
+.jump{font-size:.85rem;color:var(--mute);margin:.4rem 0 1rem;line-height:2}.jump a{white-space:nowrap}
+h2[id]{scroll-margin-top:4.5rem}
+.sutra-c{background:var(--sutra);border:1px solid var(--line);border-radius:8px 8px 0 0;padding:.7rem 1.1rem;margin:1.2rem 0 0;font-size:1.06rem;white-space:pre-line}
+.plain-c{background:var(--card);border:1px solid var(--line);border-top:none;padding:.7rem 1.1rem;margin:0;white-space:pre-line}
+.plain-c:last-child,.plain-c+.sutra-c{border-radius:0 0 8px 8px}
+.mean-c{background:var(--soft);border:1px solid var(--line);border-top:none;border-left:4px solid var(--acc);border-radius:0 0 8px 8px;padding:.7rem 1.1rem;margin:0 0 1.2rem}
+.mean-c .cap{display:block;font-size:.75rem;color:var(--acc);margin-bottom:.2rem}
+.mean-c.infer{background:transparent;border-left:4px dashed var(--mute);border-style:dashed}
+.mean-c.infer .cap{color:var(--mute)}
+.sutra-c .cap,.plain-c .cap{display:block;font-size:.75rem;color:var(--mute);margin-bottom:.2rem;white-space:normal}
+.cov-q{border-left:4px solid var(--acc)}.badge.ok{border-color:var(--acc);color:var(--acc)}
+.ai-theme{border:1px solid var(--line);border-radius:10px;padding:.2rem 1.1rem .8rem;margin:1.6rem 0;background:var(--card)}
+.ai-say{background:var(--soft);border-left:4px solid var(--acc);border-radius:6px;padding:.6rem .9rem;margin:.6rem 0}
+.ai-say b,.ai-h b,.ai-m b{display:block;font-size:.8rem;letter-spacing:.05em;margin-bottom:.15rem}
+.ai-say b{color:var(--acc)}.ai-h,.ai-m{padding:.5rem .9rem;margin:.5rem 0;border-radius:6px;border:1px dashed var(--line)}
+.ai-h b,.ai-m b{color:var(--mute)}.ai-think{font-size:.95rem;color:var(--mute);margin:.6rem 0 0}
+.auto{font-size:.82rem;color:var(--mute);border-left:3px solid var(--line);padding-left:.7rem;margin:1rem 0}
+</style></head><body><header class="gbar"><a class="brand" href="../index.html">华严讲稿学习站</a><nav><a href="../huayan/index.html">华严经</a><a href="../jiang/huayan28/index.html">二十八讲</a><a href="../jiang/zongshi/index.html">总释</a><a href="../jiang/huayan70/index.html">七十讲</a><a href="../jiang/shixin/index.html">十信位</a><a href="../jiang/swxf/index.html">十住位</a><a href="../amituo.html">阿弥陀经</a><a href="../duidu/index.html" class=on>对读</a><a href="../wen/index.html">答疑</a><a href="../kb/index.html">知识库</a><a href="../ai.html">华严与AI</a><a href="../search.html">搜索</a><a href="../about.html">关于</a></nav></header><script>document.addEventListener('click',e=>{const t=e.target.closest('.ev');if(t&&e.target.closest('.ev-pop'))return;document.querySelectorAll('.ev.open').forEach(x=>{if(x!==t)x.classList.remove('open')});if(t)t.classList.toggle('open')});document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('.ev');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();t.classList.toggle('open')}if(e.key==='Escape')document.querySelectorAll('.ev.open').forEach(x=>x.classList.remove('open'))})</script><main><h1>对读：古来注家和讲者，对着读</h1><p class="hook">同一段经，古来的注家怎么读，华严书院的讲者怎么读？每页把两边摆在一起：哪里相通，哪里撞上，讲者的说法有多少依据（强、中、弱）。注疏原文取自 CBETA，可以逐字核对。</p><div class="grid"><a class="tile" href="shixin/index.html"><b>十信位 · 十信位（第二会 普光明殿）</b><span>第二会普光明殿六品：名号、四谛、光明觉、问明、净行、贤首，讲的是信。每一品一页。 已做 6 / 6 页</span></a><a class="tile" href="shizhu/index.html"><b>十住位 · 十住品</b><span>《十住品》：从发心住到灌顶住，每一住一页，前面一页总说，后面一页结尾。 已做 12 / 12 页</span></a><a class="tile" href="shidi/index.html"><b>十地位 · 十地品</b><span>《十地品》：菩萨修行最核心的十个阶位，每一地一页，外加经首和十山王结尾。 已做 12 / 12 页</span></a><a class="tile" href="../amtj-easy/index.html"><b>阿弥陀经 · 轻松读</b><span>十四段，蕅益、莲池、窥基、善导等和讲者对着读。已做 14 / 14 页</span></a></div></main></body></html>

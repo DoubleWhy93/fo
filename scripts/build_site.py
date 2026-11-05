@@ -6,6 +6,7 @@ import collections, glob, json, os, re, runpy, sys
 
 sys.path.insert(0, "scripts")
 import site_common
+DUIDU = {**{n: ('shixin', '十信位') for n in range(7, 13)}, 15: ('shizhu', '十住品'), 26: ('shidi', '十地品')}   # 品 -> 对读 series
 from site_common import H, S
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -301,8 +302,9 @@ def reader_blocks(d, s, up):
         m = p.get("meaning")
         if not m:
             return ""
-        cap = "它在说什么（依讲稿）" if m.get("basis") == "kb" else "它在说什么"
-        return f'<div class="mean-c"><span class="cap">{cap}</span>{H(m["t"])}{hy_quote_list(m.get("quotes"), up)}</div>'
+        cap = {"kb": "它在说什么（依讲稿）", "infer": "它在说什么（推断：按讲者的思路）"}.get(m.get("basis"), "它在说什么")
+        cls = " infer" if m.get("basis") == "infer" else ""
+        return f'<div class="mean-c{cls}"><span class="cap">{cap}</span>{H(m["t"])}{hy_quote_list(m.get("quotes"), up)}</div>'
 
     return "".join(
         f'<div class="sutra-c"><span class="cap">经文{"（偈颂）" if c["verse"] else ""}</span>{H(S(c["text"]))}</div>'
@@ -314,13 +316,13 @@ def reader_blocks(d, s, up):
 def reader_body(d, s, up, crumb, kicker, nav, note, cov_text=None):
     """a finished 读本 page: 这一段在讲什么 → 经文/白话/它在说什么 → 词语 → 再深一点 → 想一想 → 还不确定"""
     terms = "<h2>先认识几个词</h2><dl class='gl'>" + "".join(
-        f"<dt>{H(x['term'])}{'<span class=badge>一般词义</span>' if x['basis'] == 'word' else ''}</dt><dd>{H(x['plain'])}{hy_quote_list(x.get('quotes'), up)}</dd>"
+        f"<dt>{H(x['term'])}{'<span class=badge>一般词义</span>' if x['basis'] == 'word' else ('<span class=badge>推断</span>' if x['basis'] == 'infer' else '')}</dt><dd>{H(x['plain'])}{hy_quote_list(x.get('quotes'), up)}</dd>"
         for x in d["terms"]) + "</dl>"
     r = d["reading"]
     reading = (f"<h2>再深一点：讲稿怎么读</h2>" if r.get("sections") else "") + "".join(
-        f"<h3>{H(sec['head'])}</h3>" + "".join(f"<p>{H(p['t'])}{hy_quote_list(p.get('quotes'), up)}</p>" for p in sec["paras"])
+        f"<h3>{H(sec['head'])}{'<span class=badge>推断：按讲者的思路，非讲稿原话</span>' if sec.get('basis') == 'infer' else ''}</h3>" + "".join(f"<p>{H(p['t'])}{hy_quote_list(p.get('quotes'), up)}</p>" for p in sec["paras"])
         for sec in r.get("sections", []))
-    think = "<h2>想一想</h2><div class='think'><ol>" + "".join(f"<li>{H(q)}</li>" for q in d["think"]) + "</ol></div>"
+    think = ""  # 想一想 不再显示（用户反馈：读起来像说教，不读）；数据保留在 JSON 里
     uns = ("<h2>还不确定的地方</h2><ul class='open'>" + "".join(f"<li>{H(u)}</li>" for u in d["unsure"]) + "</ul>") if d.get("unsure") else ""
     g = d.get("gist") or {}
     gist = (f'<div class="tldr"><b>这一段在讲什么</b>{H(g.get("t", ""))}{hy_quote_list(g.get("quotes"), up)}</div>'
@@ -365,6 +367,8 @@ for meta in HY_INDEX:
          site_common.crumb([("华严经", "../index.html"), (f"第{pin}品 {pname}", None)])
          + f"<h1>第{pin}品 {pname}</h1><p class='lead'>卷 {meta['juan'][0]}{'–' + str(meta['juan'][-1]) if len(meta['juan']) > 1 else ''} · {len(segs)} 段 · 已整理 {len(done_here)} 段</p>"
          + (f"<p class='conf'>知识库里有 {npages} 个页面讲到这一品。</p>" if npages else "<p class='conf'>知识库里还没有讲到这一品的页面。</p>")
+         + (f"<p class='conf'>📜 想看古来注家（法藏、澄观、李通玄等）和讲者怎么读、两边差在哪：<a href='../../duidu/{DUIDU[pin][0]}/index.html'><b>{DUIDU[pin][1]}对读</b></a></p>"
+            if pin in DUIDU else "")
          + f"<ol class='toc'>{toc}</ol>", "华严经")
     meta["_done"], meta["_segs"] = len(done_here), len(segs)
 rows_ = "".join(
@@ -414,7 +418,7 @@ for p in PLAN:
                f'<p class="conf">{links}</p></div>')
 page("amituo.html", "佛说阿弥陀经", f"""<h1>《佛说阿弥陀经》</h1>
 <p class="lead">鸠摩罗什译。全经分 {len(PLAN)} 段，每段先列经文，再依《佛说阿弥陀经大义》及相关讲稿、答疑讲解。</p>
-<div class="grid"><a class="tile" href="amtj-easy/index.html"><b>轻松读</b><span>口语、例子、思考题；不用先懂术语</span></a>
+<div class="grid"><a class="tile" href="amtj-easy/index.html"><b>轻松读</b><span>注家和讲者对着读；不用先懂术语</span></a>
 <a class="tile" href="amtj/index.html"><b>详细讲解</b><span>逐段对照，引文逐字可查</span></a>
 <a class="tile" href="jiang/amtj/index.html"><b>《佛说阿弥陀经大义》讲稿</b><span>按讲浏览原讲稿的整理</span></a></div>
 <h2>经文全文</h2><p class="conf">点每段下方的链接看这一段的讲解。经文取自 CBETA T12n0366。</p>{"".join(psg)}""", "阿弥陀经")

@@ -1,0 +1,105 @@
+{
+ "series": "shizhu",
+ "title": "十住品",
+ "pages": [
+  {
+   "slug": "00-zong",
+   "order": 1,
+   "name": "总说：法慧入定与十住之名",
+   "segs": [
+    "p15-s001"
+   ]
+  },
+  {
+   "slug": "01-faxin",
+   "order": 2,
+   "name": "第一 发心住",
+   "segs": [
+    "p15-s001"
+   ]
+  },
+  {
+   "slug": "02-zhidi",
+   "order": 3,
+   "name": "第二 治地住",
+   "segs": [
+    "p15-s002"
+   ]
+  },
+  {
+   "slug": "03-xiuxing",
+   "order": 4,
+   "name": "第三 修行住",
+   "segs": [
+    "p15-s002"
+   ]
+  },
+  {
+   "slug": "04-shenggui",
+   "order": 5,
+   "name": "第四 生贵住",
+   "segs": [
+    "p15-s002"
+   ]
+  },
+  {
+   "slug": "05-fangbian",
+   "order": 6,
+   "name": "第五 具足方便住",
+   "segs": [
+    "p15-s002"
+   ]
+  },
+  {
+   "slug": "06-zhengxin",
+   "order": 7,
+   "name": "第六 正心住",
+   "segs": [
+    "p15-s003"
+   ]
+  },
+  {
+   "slug": "07-butui",
+   "order": 8,
+   "name": "第七 不退住",
+   "segs": [
+    "p15-s003"
+   ]
+  },
+  {
+   "slug": "08-tongzhen",
+   "order": 9,
+   "name": "第八 童真住",
+   "segs": [
+    "p15-s004"
+   ]
+  },
+  {
+   "slug": "09-wangzi",
+   "order": 10,
+   "name": "第九 王子住",
+   "segs": [
+    "p15-s004"
+   ]
+  },
+  {
+   "slug": "10-guanding",
+   "order": 11,
+   "name": "第十 灌顶住",
+   "segs": [
+    "p15-s004"
+   ]
+  },
+  {
+   "slug": "11-jie",
+   "order": 12,
+   "name": "结尾：十方证法与初发心",
+   "segs": [
+    "p15-s005",
+    "p15-s006",
+    "p15-s007",
+    "p15-s008"
+   ]
+  }
+ ]
+}
