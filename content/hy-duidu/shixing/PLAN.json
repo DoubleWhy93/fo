@@ -1,0 +1,107 @@
+{
+ "series": "shixing",
+ "title": "十行品",
+ "pages": [
+  {
+   "slug": "00-zong",
+   "order": 1,
+   "name": "总说：功德林入善思惟三昧",
+   "segs": [
+    "p21-s001"
+   ]
+  },
+  {
+   "slug": "01-huanxi",
+   "order": 2,
+   "name": "第一 欢喜行",
+   "segs": [
+    "p21-s002"
+   ]
+  },
+  {
+   "slug": "02-raoyi",
+   "order": 3,
+   "name": "第二 饶益行",
+   "segs": [
+    "p21-s003"
+   ]
+  },
+  {
+   "slug": "03-wuweini",
+   "order": 4,
+   "name": "第三 无违逆行",
+   "segs": [
+    "p21-s004"
+   ]
+  },
+  {
+   "slug": "04-wuqunao",
+   "order": 5,
+   "name": "第四 无屈挠行",
+   "segs": [
+    "p21-s005"
+   ]
+  },
+  {
+   "slug": "05-lichiluan",
+   "order": 6,
+   "name": "第五 离痴乱行",
+   "segs": [
+    "p21-s006"
+   ]
+  },
+  {
+   "slug": "06-shanxian",
+   "order": 7,
+   "name": "第六 善现行",
+   "segs": [
+    "p21-s007"
+   ]
+  },
+  {
+   "slug": "07-wuzhuo",
+   "order": 8,
+   "name": "第七 无著行",
+   "segs": [
+    "p21-s008",
+    "p21-s009"
+   ]
+  },
+  {
+   "slug": "08-nande",
+   "order": 9,
+   "name": "第八 难得行",
+   "segs": [
+    "p21-s010",
+    "p21-s011"
+   ]
+  },
+  {
+   "slug": "09-shanfa",
+   "order": 10,
+   "name": "第九 善法行",
+   "segs": [
+    "p21-s012"
+   ]
+  },
+  {
+   "slug": "10-zhenshi",
+   "order": 11,
+   "name": "第十 真实行",
+   "segs": [
+    "p21-s013"
+   ]
+  },
+  {
+   "slug": "11-jie",
+   "order": 12,
+   "name": "结尾：十方作证与百首偈",
+   "segs": [
+    "p21-s014",
+    "p21-s015",
+    "p21-s016",
+    "p21-s017"
+   ]
+  }
+ ]
+}

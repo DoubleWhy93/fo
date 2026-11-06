@@ -6,7 +6,7 @@ import collections, glob, json, os, re, runpy, sys
 
 sys.path.insert(0, "scripts")
 import site_common
-DUIDU = {**{n: ('shixin', '十信位') for n in range(7, 13)}, 15: ('shizhu', '十住品'), 26: ('shidi', '十地品')}   # 品 -> 对读 series
+DUIDU = {**{n: ('shixin', '十信位') for n in range(7, 13)}, 15: ('shizhu', '十住品'), 21: ('shixing', '十行品'), 25: ('shihuixiang', '十回向品'), 26: ('shidi', '十地品')}   # 品 -> 对读 series
 from site_common import H, S
 
 sys.stdout.reconfigure(encoding="utf-8")

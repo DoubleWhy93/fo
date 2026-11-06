@@ -5,7 +5,9 @@ voice, speaker separation, field shapes and limits, and study the approved exemp
 `content/amtj-easy/10-zhichi-mingzhao.json`. Differences for 十地品 are below.
 
 Three series, each planned in `content/hy-duidu/<series>/PLAN.json` (do not edit): `shidi` (十地品 p26, one page per 地
-+ 序 + 结尾), `shizhu` (十住品 p15, one page per 住 + 总说 + 结尾), `shixin` (第二会 p07–p12, one page per 品). Pages go to
++ 序 + 结尾), `shizhu` (十住品 p15, one page per 住 + 总说 + 结尾), `shixing` (十行品 p21, same
+shape), `shihuixiang` (十回向品 p25, one page per 回向 + 总说 + 结尾; 第六回向 alone spans 61 segments — read it as a whole,
+sample the 施 list, don't summarise every gift), `shixin` (第二会 p07–p12, one page per 品). Pages go to
 `content/hy-duidu/<series>/<slug>.json`. Each page covers the segments in its `segs`; the full sutra text and line-by-line
 白话 already exist in `content/huayan/pNN/<seg>.json` (site links to them). So a 对读 page reads **the unit as a whole**:
 what this stage/品 is, what is practised, what it means. Several 住 share one segment (p15-s002 holds 住2–5): then
