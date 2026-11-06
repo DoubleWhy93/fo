@@ -23,6 +23,8 @@ SERIES = [  # key, 位, the 注家 shown in the badge, intro
      "《十回向品》：经文最长的一品，十种回向每种一页，前面一页总说，后面一页结尾。"),
     ("shidi", "十地位", "世亲、智俨、法藏、澄观、李通玄等",
      "《十地品》：菩萨修行最核心的十个阶位，每一地一页，外加经首和十山王结尾。"),
+    ("rufajie", "入法界", "智俨、法藏、澄观、李通玄等",
+     "《入法界品》：全经最后一品，善财童子一路参访善知识。这一品没有分位的总览页，直接逐段对读。"),
 ]
 
 
@@ -140,8 +142,8 @@ def duan_body(d, seg, plan, wei_page, prev, nxt, who):
     lab = lambda x: f"段 {int(x[-3:])}"
     pager = ('<div class="pager"><span>' + (f'<a href="{prev}.html">← 第{int(prev[1:3])}品 {lab(prev)}</a>' if prev else "") + "</span><span>" +
              (f'<a href="{nxt}.html">第{int(nxt[1:3])}品 {lab(nxt)} →</a>' if nxt else "") + "</span></div>")
-    return (f'<nav class="top"><span><a href="../../index.html">对读</a> · <a href="../index.html">{H(plan["title"])}</a> · '
-            f'<a href="../{wei_page["slug"]}.html">{H(wei_page["name"])}</a></span><span>第{int(seg[1:3])}品 {lab(seg)}</span></nav>'
+    return (f'<nav class="top"><span><a href="../../index.html">对读</a> · <a href="../index.html">{H(plan["title"])}</a>'
+            + ("" if plan.get("duan_only") else f' · <a href="../{wei_page["slug"]}.html">{H(wei_page["name"])}</a>') + f'</span><span>第{int(seg[1:3])}品 {lab(seg)}</span></nav>'
             f'<h1>{H(d["title"])}</h1><p class="hook">{H(d["gist"])}</p>'
             f'<h2>📖 经文、白话，逐块对读</h2>{txt}<p class="src">白话取自<a href="../../../huayan/{seg[:3]}/{seg}.html">读本</a>（整理者依字面所译）。</p>'
             f'{trad}{lect}{jz}{cmp_}{gr}{uns}{pager}'
@@ -203,6 +205,16 @@ def build():
         toc = "".join(
             (f'<li><a href="{p["slug"]}.html">{H(p["name"])}：{H(pages[p["slug"]]["title"])}</a><span class="h">{H(pages[p["slug"]]["hook"][:70])}…</span></li>'
              if p["slug"] in pages else f'<li>{H(p["name"])}<span class="h">还没做</span></li>') for p in plan["pages"])
+        if plan.get("duan_only"):
+            idx = (f'<nav class="top"><a href="../index.html">对读</a></nav><h1>《华严经》{H(plan["title"])} · 逐段对读</h1>'
+                   f'<p class="hook">{H(intro)}每段先看经文和白话，再把古来注家（{H(who)}）怎么读、讲者怎么读摆在一起，看两边差在哪、讲者的说法站不站得住。注疏原文都取自 CBETA，点开就能核对。</p>'
+                   f'{duan_toc(key, plan)}<p class="note">经文：实叉难陀译《大方广佛华严经》（CBETA T10n0279）。讲解取自华严书院公开讲稿，版权归原作者。</p>')
+            open(f"{out}/index.html", "w", encoding="utf8").write(shell(f"{plan['title']}逐段对读", idx, 2))
+            nduan = build_duan(key, plan, who)
+            nall = len(plan["pages"][0]["segs"])
+            hub.append(f'<a class="tile" href="{key}/index.html"><b>{H(plan["title"])} · 逐段对读</b><span>{H(intro)} 已做 {nduan} / {nall} 段</span></a>')
+            print(f"{key}: {nduan} 逐段")
+            continue
         idx = (f'<nav class="top"><a href="../index.html">对读</a></nav><h1>《华严经》{H(plan["title"])} · 对读</h1>'
                f'<p class="hook">{H(intro)}每页先看关键经文和白话概述，再把古来注家（{H(who)}）怎么读、讲者怎么读摆在一起，看两边差在哪、讲者的说法站不站得住。注疏原文都取自 CBETA，点开就能核对。</p>'
                f'<ol class="toc">{toc}</ol>{duan_toc(key, plan)}<p class="note">经文：实叉难陀译《大方广佛华严经》（CBETA T10n0279）。讲解取自华严书院公开讲稿，版权归原作者。</p>')

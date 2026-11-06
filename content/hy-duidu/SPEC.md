@@ -90,3 +90,9 @@ Additions after the pilot (十住品 8 段):
   Never pad; if silent, empty + `lecturer_note`.
 - `compare`: 1–6 paras (may use `at`); `grades`: up to 6.
 - Long single-chunk verse segments: walk through the verses in order in several trad paras.
+
+**入法界品 (`rufajie`, 2026-11): 逐段 only.** `content/hy-duidu/rufajie/PLAN.json` has `"duan_only": true` and one page
+holding all 285 segs; there is no 位 overview page, so the index lists the segments directly and the 逐段 pages link
+back to the series index only. Lecturer material is rich here (the 善知识 lectures, 总释 五十三参): read the
+segment's 读本 page and its context bundle first. 注家: 澄观《疏》释入法界品部分, 法藏《探玄记》入法界品(60卷第三十四),
+李通玄《新华严经论》, 智俨《搜玄记》.
