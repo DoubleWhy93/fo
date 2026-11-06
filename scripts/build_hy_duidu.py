@@ -40,7 +40,7 @@ def seg_title(seg):
 def body(d, p, prev, nxt, plan, who):
     ql = be.quotes_html
     cap = "".join(f"<p>{H(S(q['q']))}</p>" for q in d["sutra_key"])
-    segs = "".join(f'<li><a href="../../huayan/{s[:3]}/{s}.html">第{int(s[1:3])}品 段 {int(s[-3:])}</a>　{H(seg_title(s))}</li>' for s in p["segs"])
+    segs = "".join(f'<li>{duan_link(plan["series"], s, "")}　{H(seg_title(s))}　<a class="src" href="../../huayan/{s[:3]}/{s}.html">读本</a></li>' for s in p["segs"])
     terms = "".join(f'<div class="card"><b>{H(t["term"])}</b><p>{H(t["plain"])}</p>{ql(t.get("quotes"))}</div>' for t in d["terms"])
     trad = f'<div class="trad"><span class="who">历代注疏 · {H(who)}</span>{be.paras_html(d["trad"]["paras"])}</div>'
     secs = ""
@@ -65,7 +65,7 @@ def body(d, p, prev, nxt, plan, who):
     return (f'<nav class="top"><span><a href="../index.html">对读</a> · <a href="index.html">{H(plan["title"])}</a></span><span>{p["order"]} / {len(plan["pages"])}</span></nav>'
             f'<h1>{H(d["title"])}</h1><p class="hook">{H(d["hook"])}</p>'
             f'<div class="sutra"><p class="cap">经文摘录 · 实叉难陀译八十华严 · {H(p["name"])}</p>{cap}'
-            f'<details><summary>这一部分的全部经文和逐句白话</summary><ul>{segs}</ul></details></div>'
+            f'<details open><summary>逐段读全文（每段都有注家与讲者的对读）</summary><ul>{segs}</ul></details></div>'
             f'<div class="surface"><span class="lab">经文讲了什么（整理者的白话概述）</span>{H(d["surface"])}</div>'
             f'{jzbar}{cov}<h2>🔑 先搞懂几个词</h2>{terms}'
             f'<h2>📜 古来的注家怎么读</h2>{trad}'
@@ -74,6 +74,114 @@ def body(d, p, prev, nxt, plan, who):
             f'<h2>📏 讲者这几个说法，站不站得住</h2><p class="who">整理者打的分：强＝经文、注疏里能直接找到；中＝有点影子，但推得远了；弱＝基本是讲者自己加的</p>{gr}'
             f'<p class="take">✨ {H(d["takeaway"])}</p>{uns}{pager}'
             '<p class="note">“讲者”指华严书院讲稿的讲者；注疏原文取自 CBETA，点“看原文”可回查。“两边到底差在哪”和打分是整理者的看法。</p>')
+
+def duan_file(series, seg):
+    return f"content/hy-duidu/{series}/duan/{seg}.json"
+
+
+def duan_link(series, seg, up):
+    lab = f"第{int(seg[1:3])}品 段 {int(seg[-3:])}"
+    if os.path.exists(duan_file(series, seg)):
+        return f'<a href="{up}duan/{seg}.html">{lab}</a>'
+    return f'<a href="{up}../../huayan/{seg[:3]}/{seg}.html">{lab}</a>'
+
+
+SEGPLAN = {}
+
+
+def seg_chunks(seg):
+    pin = seg[:3]
+    if pin not in SEGPLAN:
+        SEGPLAN[pin] = {x["seg"]: x for x in json.load(open(f"content/huayan/{pin}/PLAN.json", encoding="utf8"))["segments"]}
+    return SEGPLAN[pin][seg]["chunks"]
+
+
+def duan_body(d, seg, plan, wei_page, prev, nxt, who):
+    ql = be.quotes_html
+    rb = json.load(open(f"content/huayan/{seg[:3]}/{seg}.json", encoding="utf8"))
+    plain = {x["id"]: x.get("t", "") for x in rb.get("plain", [])}
+    chunks = seg_chunks(seg)
+    num = {c["id"]: k for k, c in enumerate(chunks, 1)}
+    many = len(chunks) > 1
+
+    def paras(ps):
+        return "".join(f"<p>{H(x['t'])}</p>{ql(x.get('quotes'))}" for x in ps)
+
+    # interleave: each chunk → 白话 → 注家 on it → 讲者 on it; paras without "at" (or on a one-chunk segment) go after
+    at = lambda k, cid: [x for x in d.get(k, []) if many and x.get("at") == cid]
+    rest = lambda k: [x for x in d.get(k, []) if not (many and x.get("at") in num)]
+    txt = ""
+    for k, c in enumerate(chunks, 1):
+        sut = "".join(f"<p>{H(S(l))}</p>" for l in c["text"].split(chr(10)) if l.strip())
+        txt += '<div class="sutra">' + (f'<p class="cap">经文 {k} / {len(chunks)}</p>' if many else "") + f"{sut}</div>"
+        if plain.get(c["id"]):
+            txt += f'<div class="surface"><span class="lab">白话</span>{H(plain[c["id"]])}</div>'
+        if at("trad", c["id"]):
+            txt += f'<div class="trad"><span class="who">📜 注家怎么解这一块</span>{paras(at("trad", c["id"]))}</div>'
+        if at("lecturer", c["id"]):
+            txt += f'<div class="story"><b>🎙 讲者怎么读这一块</b>{paras(at("lecturer", c["id"]))}</div>'
+        if at("compare", c["id"]):
+            txt += f'<div class="mine"><span class="who">⚖️ 整理者</span>{paras(at("compare", c["id"]))}</div>'
+    trad = (f'<h2>📜 古来的注家怎么读{"整段" if many else "这一段"}</h2><div class="trad"><span class="who">历代注疏 · {H(who)}</span>{paras(rest("trad"))}</div>'
+            if rest("trad") else "")
+    if d.get("lecturer"):
+        lect = f'<h2>🎙 讲者怎么读{"整段" if many else "这一段"}</h2>{paras(rest("lecturer"))}' if rest("lecturer") else ""
+    else:
+        lect = f'<h2>🎙 讲者怎么读</h2><div class="cov">{H(d.get("lecturer_note", ""))}</div>'
+    jz = be.notes_html(d.get("notes", []))
+    cmp_ = (f'<h2>⚖️ 两边差在哪</h2><div class="mine"><span class="who">下面是整理者的看法，不是讲者说的</span>{paras(rest("compare"))}</div>'
+            if rest("compare") else "")
+    gr = ""
+    if d.get("grades"):
+        gr = ('<h2>📏 讲者的说法，站不站得住</h2><p class="who">强＝经文、注疏里能直接找到；中＝有点影子，但推得远了；弱＝基本是讲者自己加的</p>'
+              + "".join(f'<div class="card"><p><span class="grade g{H(g["grade"])}">{H(g["grade"])}</span>{H(g["claim"])}</p>'
+                        f'<p>{H(g["why"])}</p>{ql(g.get("quotes"))}</div>' for g in d["grades"]))
+    uns = ('<div class="unsure"><b>还没定论：</b><ul>' + "".join(f"<li>{H(x)}</li>" for x in d["unsure"]) + "</ul></div>") if d.get("unsure") else ""
+    lab = lambda x: f"段 {int(x[-3:])}"
+    pager = ('<div class="pager"><span>' + (f'<a href="{prev}.html">← 第{int(prev[1:3])}品 {lab(prev)}</a>' if prev else "") + "</span><span>" +
+             (f'<a href="{nxt}.html">第{int(nxt[1:3])}品 {lab(nxt)} →</a>' if nxt else "") + "</span></div>")
+    return (f'<nav class="top"><span><a href="../../index.html">对读</a> · <a href="../index.html">{H(plan["title"])}</a> · '
+            f'<a href="../{wei_page["slug"]}.html">{H(wei_page["name"])}</a></span><span>第{int(seg[1:3])}品 {lab(seg)}</span></nav>'
+            f'<h1>{H(d["title"])}</h1><p class="hook">{H(d["gist"])}</p>'
+            f'<h2>📖 经文、白话，逐块对读</h2>{txt}<p class="src">白话取自<a href="../../../huayan/{seg[:3]}/{seg}.html">读本</a>（整理者依字面所译）。</p>'
+            f'{trad}{lect}{jz}{cmp_}{gr}{uns}{pager}'
+            '<p class="note">“讲者”指华严书院讲稿的讲者；注疏原文取自 CBETA，点“看原文”可回查。对照和打分是整理者的看法。</p>')
+
+
+def duan_toc(key, plan):
+    """series index: the 逐段对读 list (every segment of the 品, in order)"""
+    seen, rows = set(), ""
+    for pg in plan["pages"]:
+        for sg in pg["segs"]:
+            if sg in seen: continue
+            seen.add(sg)
+            ok = os.path.exists(duan_file(key, sg))
+            rows += (f'<li>{duan_link(key, sg, "")}　{H(seg_title(sg))}'
+                     + ("" if ok else '<span class="h">逐段对读还没做，先链到读本</span>') + "</li>")
+    n = sum(os.path.exists(duan_file(key, sg)) for sg in seen)
+    return f'<h2>📖 逐段读全文（已做 {n} / {len(seen)} 段）</h2><ol class="toc">{rows}</ol>'
+
+
+def build_duan(key, plan, who):
+    """逐段对读 pages: site/duidu/<series>/duan/<seg>.html (three levels deep)."""
+    order, owner = [], {}
+    for pg in plan["pages"]:
+        for sg in pg["segs"]:
+            if sg not in owner:
+                owner[sg] = pg; order.append(sg)
+    done = [sg for sg in order if os.path.exists(duan_file(key, sg))]
+    if not done:
+        return 0
+    os.makedirs(f"{OUT}/{key}/duan", exist_ok=True)
+    be.UP = "../../../"
+    for i, sg in enumerate(done):
+        d = json.load(open(duan_file(key, sg), encoding="utf8"))
+        prev = done[i - 1] if i else None
+        nxt = done[i + 1] if i + 1 < len(done) else None
+        open(f"{OUT}/{key}/duan/{sg}.html", "w", encoding="utf8").write(
+            shell(f"{d['title']} · {plan['title']}逐段对读", duan_body(d, sg, plan, owner[sg], prev, nxt, who), 3))
+    be.UP = "../../"
+    return len(done)
 
 
 def build():
@@ -97,10 +205,11 @@ def build():
              if p["slug"] in pages else f'<li>{H(p["name"])}<span class="h">还没做</span></li>') for p in plan["pages"])
         idx = (f'<nav class="top"><a href="../index.html">对读</a></nav><h1>《华严经》{H(plan["title"])} · 对读</h1>'
                f'<p class="hook">{H(intro)}每页先看关键经文和白话概述，再把古来注家（{H(who)}）怎么读、讲者怎么读摆在一起，看两边差在哪、讲者的说法站不站得住。注疏原文都取自 CBETA，点开就能核对。</p>'
-               f'<ol class="toc">{toc}</ol><p class="note">经文：实叉难陀译《大方广佛华严经》（CBETA T10n0279）。讲解取自华严书院公开讲稿，版权归原作者。</p>')
+               f'<ol class="toc">{toc}</ol>{duan_toc(key, plan)}<p class="note">经文：实叉难陀译《大方广佛华严经》（CBETA T10n0279）。讲解取自华严书院公开讲稿，版权归原作者。</p>')
         open(f"{out}/index.html", "w", encoding="utf8").write(shell(f"{plan['title']}对读", idx, 2))
+        nduan = build_duan(key, plan, who)
         hub.append(f'<a class="tile" href="{key}/index.html"><b>{H(wei)} · {H(plan["title"])}</b><span>{H(intro)} 已做 {len(order)} / {len(plan["pages"])} 页</span></a>')
-        print(f"{key}: {len(order)} pages")
+        print(f"{key}: {len(order)} pages, {nduan} 逐段")
     hub.append('<a class="tile" href="../amtj-easy/index.html"><b>阿弥陀经 · 轻松读</b><span>十四段，蕅益、莲池、窥基、善导等和讲者对着读。已做 14 / 14 页</span></a>')
     hb = ('<h1>对读：古来注家和讲者，对着读</h1>'
           '<p class="hook">同一段经，古来的注家怎么读，华严书院的讲者怎么读？每页把两边摆在一起：哪里相通，哪里撞上，讲者的说法有多少依据（强、中、弱）。注疏原文取自 CBETA，可以逐字核对。</p>'

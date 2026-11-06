@@ -344,6 +344,8 @@ for meta in HY_INDEX:
         crumb = site_common.crumb([("华严经", "../index.html"), (f"第{pin}品 {pname}", "index.html"), (f"段 {i + 1}", None)])
         nav = ('<div class="pager"><span>' + (f'<a href="{segs[i - 1]["seg"]}.html">← 段 {i}</a>' if i else "") + "</span><span>"
                + (f'<a href="{segs[i + 1]["seg"]}.html">段 {i + 2} →</a>' if i + 1 < len(segs) else "") + "</span></div>")
+        if d and pin in DUIDU and os.path.exists(f"content/hy-duidu/{DUIDU[pin][0]}/duan/{s['seg']}.json"):
+            nav = (f"<p class='conf'>📜 这一段古来注家怎么读、和讲者差在哪：<a href='../../duidu/{DUIDU[pin][0]}/duan/{s['seg']}.html'><b>逐段对读</b></a></p>") + nav
         if d:
             hy_done += 1
             done_here.append(s["seg"])

@@ -42,3 +42,51 @@ focus on your 住's lines only. Approved exemplar for this series: `content/hy-d
 ## Verify / build
 `python -I scripts/verify_hy_duidu.py content/hy-duidu/<series>/<slug>.json` → 0 errors.
 Build (orchestrator only): `python -I scripts/build_hy_duidu.py` → site/duidu/.
+
+---
+# 逐段对读 (`"format": "duan"`) — one page per 读本 segment
+
+User request (2026-11): every segment's full text gets its own 对读, under the 位/品 overview pages. File:
+`content/hy-duidu/<series>/duan/<seg>.json` (seg ids from the series PLAN). The page shows the whole sutra text of the
+segment chunk by chunk with the existing 读本 白话 under each chunk (taken from `content/huayan/pNN/<seg>.json` —
+you do not write a translation). You write only the reading layers:
+
+```json
+{ "seg": "p15-s001", "format": "duan", "title": "<=30, curious, plain",
+  "gist": "20-300: what this segment says and why the two readings matter here",
+  "trad": [ {"t": "20-360", "quotes": [>=1 classics quote]} ],          // 1-4: how 注家 read THESE lines (科判, key glosses)
+  "lecturer": [ {"t": "20-360", "quotes": [lecture quotes only]} ],      // 0-4: how the lecturer reads these lines
+  "lecturer_note": "10-200, required when lecturer is empty: say plainly the lectures don't read these lines",
+  "compare": [ {"t": "20-360", "quotes": [optional]} ],                  // 1-3 (整理者)
+  "grades": [ {"claim","grade":"强|中|弱","why","quotes"} ],            // 0-4; >=1 when the lecturer speaks
+  "notes": [ {"level","said","note","basis"} ],                          // optional, checkable errors only
+  "unsure": ["<=150", ... <=3] }
+```
+Rules: same voice and fairness as the 对读 pages (口语化、去AI味). The overview page for the 位/品 already gives the big
+picture — here stay on **these lines**: what 澄观/法藏/李通玄/智俨(/世亲) say about them (they comment line by line —
+find the exact spot), and what the lecturer says about them. Lecturer material: the segment's 读本 page (its `kb`
+meanings/terms/reading quotes; NOT its `infer` meanings — those are the compiler's, never present them as the
+lecturer's), the huayan_context bundle, lectures. If the lectures don't read these lines, leave `lecturer` empty and
+write `lecturer_note`; you may then compare the 注家 reading with the lecturer's general reading of the 位 *only* if
+you quote that general statement and say it is general. Be consistent with the overview page of the same 位.
+Verify: `python -I scripts/verify_hy_duan.py content/hy-duidu/<series>/duan/<seg>.json` → 0 errors.
+
+Additions after the pilot (十住品 8 段):
+- Optional `"at": "<chunk id>"` on a trad / lecturer / compare para when the segment has several chunks: the page then
+  tags the para with the chunk number it reads. Use it whenever a para is about one chunk.
+- Don't repeat the overview page: prefer lines and glosses the 位/品 page did not use, and settle the items left in
+  that page's `unsure`.
+- 偈颂 segments: look for what the verses add beyond the prose (lines the 长行 lacks) and where 注家 use the verses to
+  re-read the prose; don't just count verses.
+
+**v2 (user: "这么长的原文只有一点点对比") — depth scales with the text, and the reading is interleaved:**
+- The page now runs chunk by chunk: 经文 → 白话 → 📜 注家 on this chunk → 🎙 讲者 on this chunk → ⚖️ (optional) — then
+  whole-segment paras (those without `at`), compare, grades. So tag every para that reads one chunk with `"at"`.
+- `trad`: 2–12 paras, total ≥ 0.8 × the segment's sutra length (min 450 chars); on a multi-chunk segment **every
+  chunk needs ≥1 trad para with its `at`**. Write full paras (200–360 chars), not one-liners: what the 注家 say
+  these words mean, how they divide the passage (科判), the image or example they use, where they disagree with
+  each other. Go line by line through the commentary for these lines — 澄观 and 法藏 usually have plenty.
+- `lecturer`: up to 10 paras; write as much as the lectures actually say about these lines, tagged with `at`.
+  Never pad; if silent, empty + `lecturer_note`.
+- `compare`: 1–6 paras (may use `at`); `grades`: up to 6.
+- Long single-chunk verse segments: walk through the verses in order in several trad paras.
