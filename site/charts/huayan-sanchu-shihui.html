@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>华严经三处十会经文结构 · 视觉化逻辑与出处导览</title>
+  <style>
+    :root {
+      --bg: #fffaf1;
+      --fg: #2a2520;
+      --mute: #6f6458;
+      --card: #ffffff;
+      --soft: #f7efe2;
+      --line: #e4d8c5;
+      --acc: #2563eb;
+      --acc-fg: #ffffff;
+      --c1: #d97706;
+      --c2: #2563eb;
+      --c3: #059669;
+      --yel-bg: rgba(234, 179, 8, 0.25);
+      --yel-bd: rgba(202, 138, 4, 0.7);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #13161c;
+        --fg: #eef1f7;
+        --mute: #9aa4b5;
+        --card: #1b2029;
+        --soft: #232936;
+        --line: #2f3746;
+        --acc: #58c4dd;
+        --acc-fg: #0b1018;
+        --c1: #f59e0b;
+        --c2: #58c4dd;
+        --c3: #34d399;
+        --yel-bg: rgba(250, 204, 21, 0.22);
+        --yel-bd: rgba(250, 204, 21, 0.65);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font: 15px/1.7 "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--acc); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 1.25rem 1rem 3.5rem; }
+    .topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 0.75rem; font-size: 0.85rem; color: var(--mute);
+      padding-bottom: 0.9rem; border-bottom: 1px solid var(--line); margin-bottom: 1.25rem;
+    }
+    .kicker {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--acc);
+    }
+    h1 { font-size: 1.65rem; line-height: 1.3; margin: 0.35rem 0 0.6rem; }
+    .lead { color: var(--mute); max-width: 52rem; margin: 0 0 1.4rem; font-size: 0.95rem; }
+    .lead strong { color: var(--fg); }
+    .panel {
+      background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+      padding: 1.15rem 1.25rem; margin-bottom: 1.25rem;
+    }
+    .panel-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start;
+      gap: 0.75rem; margin-bottom: 0.9rem;
+    }
+    .panel h2 { font-size: 1.05rem; margin: 0; }
+    .sub { font-size: 0.82rem; color: var(--mute); margin: 0.2rem 0 0; }
+    .badges { display: flex; flex-wrap: wrap; gap: 0.45rem; font-size: 0.78rem; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.2rem 0.65rem; border-radius: 999px; background: var(--soft);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .scroll-x { width: 100%; overflow-x: auto; }
+    .fractal-node { cursor: pointer; transition: opacity 0.2s ease, transform 0.2s ease; }
+    .fractal-node:hover { opacity: 0.88; }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .btn {
+      border: 1px solid var(--line); background: var(--soft); color: var(--fg);
+      border-radius: 7px; padding: 0.32rem 0.65rem; font-size: 0.78rem; cursor: pointer;
+    }
+    .btn.active { background: var(--acc); color: var(--acc-fg); border-color: var(--acc); font-weight: 600; }
+    table { width: 100%; min-width: 860px; border-collapse: collapse; font-size: 0.78rem; text-align: center; }
+    th, td { border: 1px solid var(--line); padding: 0.45rem 0.4rem; }
+    thead th { background: var(--soft); font-weight: 600; }
+    tbody tr { cursor: pointer; transition: background-color 0.15s ease, opacity 0.15s ease; }
+    tbody tr:hover { background: var(--soft); }
+    .row-active { box-shadow: inset 3px 0 0 var(--acc); background: var(--soft); }
+    .dimmed { opacity: 0.26; }
+    .highlight-yellow { background: var(--yel-bg); border-color: var(--yel-bd); font-weight: 700; }
+    .legend { font-size: 0.8rem; color: var(--mute); margin-top: 0.7rem; display: flex; align-items: center; gap: 0.5rem; }
+    .swatch { width: 14px; height: 14px; border-radius: 3px; border: 1px solid var(--yel-bd); background: var(--yel-bg); display: inline-block; flex-shrink: 0; }
+    .inspector {
+      margin-top: 0.9rem; border: 1px solid var(--line); background: var(--soft);
+      border-radius: 10px; padding: 0.95rem 1.05rem;
+    }
+    .ins-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.45rem; }
+    .ins-title { font-weight: 700; color: var(--acc); font-size: 0.94rem; }
+    .ins-ref { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; color: var(--mute); }
+    .ins-body { font-size: 0.88rem; margin: 0 0 0.6rem; }
+    .ins-quote {
+      margin: 0; padding-left: 0.75rem; border-left: 3px solid var(--acc);
+      font-size: 0.82rem; color: var(--mute);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
+    .step-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.1rem; }
+    .step-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.75rem; font-weight: 600; }
+    .step-card h3 { font-size: 0.95rem; margin: 0.25rem 0 0.45rem; }
+    .step-card p { font-size: 0.84rem; color: var(--mute); margin: 0 0 0.55rem; }
+    .step-card strong { color: var(--fg); }
+    .step-ref { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.74rem; color: var(--mute); }
+    .refs { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.15rem; font-size: 0.82rem; color: var(--mute); }
+    .refs ul { margin: 0.45rem 0 0; padding-left: 1.2rem; }
+    .refs li { margin-bottom: 0.25rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topbar">
+      <a href="../index.html">← 返回华严讲稿学习站首页</a>
+      <span>结构图解 · 八十华严三十九品</span>
+    </nav>
+
+    <div class="kicker">AVATAṂSAKA STRUCTURE · 3BLUE1BROWN STYLE</div>
+    <h1>华严经「三处十会」经文结构：从一法到三十九品的分形逻辑</h1>
+    <p class="lead">
+      这张表不是随意罗列品名，而是一套严密的<strong>二维坐标系</strong>：
+      纵轴按「<span style="color:var(--c1);font-weight:600">生命一法 → 三处（佛法僧）→ 四阶段</span>」层层展开；
+      横轴则以「<span style="color:var(--c2);font-weight:600">本体（佛法僧）</span> × <span style="color:var(--c3);font-weight:600">力用（佛法僧）</span>」六格模板反复自相似复制。
+    </p>
+
+    <!-- 1. Fractal Intuition -->
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>一、先看几何直觉：整部《华严经》是如何「生长」出来的？</h2>
+          <p class="sub">点击下方任意节点，观察「一 → 三 → 六」如何像分形（Fractal）一样贯穿全经</p>
+        </div>
+        <div class="badges">
+          <span class="badge"><span class="dot" style="background:var(--c1)"></span> 佛 · 根源</span>
+          <span class="badge"><span class="dot" style="background:var(--c2)"></span> 法 · 理论与展开</span>
+          <span class="badge"><span class="dot" style="background:var(--c3)"></span> 僧 · 入世实践</span>
+        </div>
+      </div>
+
+      <div class="scroll-x">
+        <svg viewBox="0 0 880 250" style="width:100%;min-width:640px;height:auto;display:block" role="img" aria-label="华严经三处十会分形展开图">
+          <path d="M130,125 C195,125 195,45 255,45" fill="none" stroke="var(--c1)" stroke-width="2" stroke-opacity="0.7"/>
+          <path d="M130,125 L255,125" fill="none" stroke="var(--c2)" stroke-width="2" stroke-opacity="0.7"/>
+          <path d="M130,125 C195,125 195,205 255,205" fill="none" stroke="var(--c3)" stroke-width="2" stroke-opacity="0.7"/>
+
+          <path d="M435,45 L545,45" fill="none" stroke="var(--c1)" stroke-width="1.8" stroke-dasharray="4 3" stroke-opacity="0.65"/>
+          <path d="M435,125 L545,125" fill="none" stroke="var(--c2)" stroke-width="1.8" stroke-dasharray="4 3" stroke-opacity="0.65"/>
+          <path d="M435,205 L545,205" fill="none" stroke="var(--c3)" stroke-width="1.8" stroke-dasharray="4 3" stroke-opacity="0.65"/>
+
+          <g class="fractal-node" onclick="selectStage('all')">
+            <rect x="14" y="92" width="116" height="66" rx="10" fill="var(--soft)" stroke="var(--acc)" stroke-width="1.8"/>
+            <text x="72" y="120" text-anchor="middle" fill="var(--fg)" font-size="14" font-weight="700">生命一法</text>
+            <text x="72" y="140" text-anchor="middle" fill="var(--mute)" font-size="12">自性清净圆明体</text>
+          </g>
+
+          <g class="fractal-node" onclick="selectStage('p1')">
+            <rect x="255" y="16" width="180" height="58" rx="10" fill="var(--card)" stroke="var(--c1)" stroke-width="2"/>
+            <text x="345" y="40" text-anchor="middle" fill="var(--fg)" font-size="13" font-weight="700">第一处 · 菩提场（佛）</text>
+            <text x="345" y="60" text-anchor="middle" fill="var(--mute)" font-size="12">如来地总纲 · 六品立模板</text>
+          </g>
+
+          <g class="fractal-node" onclick="selectStage('p2')">
+            <rect x="255" y="96" width="180" height="58" rx="10" fill="var(--card)" stroke="var(--c2)" stroke-width="2"/>
+            <text x="345" y="120" text-anchor="middle" fill="var(--fg)" font-size="13" font-weight="700">第二处 · 普光明殿（法）</text>
+            <text x="345" y="140" text-anchor="middle" fill="var(--mute)" font-size="12">四阶段行法次第 · 理论核心</text>
+          </g>
+
+          <g class="fractal-node" onclick="selectStage('p3')">
+            <rect x="255" y="176" width="180" height="58" rx="10" fill="var(--card)" stroke="var(--c3)" stroke-width="2"/>
+            <text x="345" y="200" text-anchor="middle" fill="var(--fg)" font-size="13" font-weight="700">第三处 · 入法界（僧）</text>
+            <text x="345" y="220" text-anchor="middle" fill="var(--mute)" font-size="12">世尊 / 文殊 / 善财五十三参</text>
+          </g>
+
+          <g class="fractal-node" onclick="selectStage('p1')">
+            <rect x="545" y="14" width="320" height="62" rx="10" fill="var(--soft)" stroke="var(--line)"/>
+            <text x="705" y="37" text-anchor="middle" fill="var(--fg)" font-size="12" font-weight="600">六品母模板 ＝ 本体（佛·法·僧）＋ 力用（佛·法·僧）</text>
+            <text x="705" y="58" text-anchor="middle" fill="var(--mute)" font-size="12">前三品显体，第三品《普贤三昧》生起后三品力用</text>
+          </g>
+
+          <g class="fractal-node" onclick="selectStage('p2')">
+            <rect x="545" y="92" width="320" height="66" rx="10" fill="var(--soft)" stroke="var(--line)"/>
+            <text x="705" y="115" text-anchor="middle" fill="var(--fg)" font-size="12" font-weight="600">复制母模板到四个阶段（信 → 住行向地 → 等觉 → 妙觉如来）</text>
+            <text x="705" y="135" text-anchor="middle" fill="var(--mute)" font-size="12">依阶段不同「展开或收束」：如十行力用合为《十无尽藏》</text>
+            <text x="705" y="150" text-anchor="middle" fill="var(--mute)" font-size="12">十地合为一品，妙觉三品合修，如来地三品总结</text>
+          </g>
+
+          <g class="fractal-node" onclick="selectStage('p3')">
+            <rect x="545" y="176" width="320" height="58" rx="10" fill="var(--soft)" stroke="var(--line)"/>
+            <text x="705" y="199" text-anchor="middle" fill="var(--fg)" font-size="12" font-weight="600">再收摄回「佛·法·僧」三会，落实到具体人生</text>
+            <text x="705" y="219" text-anchor="middle" fill="var(--mute)" font-size="12">逝多林（佛）→ 福城东（法）→ 五十三参（僧）</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 2. Interactive Matrix -->
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>二、原表交互全景：《华严经三处十会经文结构》</h2>
+          <p class="sub">点击任意一行或筛选按钮，下方卡片会显示该行在全经中的「结构逻辑」与「讲稿出处」</p>
+        </div>
+        <div class="controls">
+          <button onclick="setFilter('all')" data-filter="all" class="btn active">全部显示</button>
+          <button onclick="setFilter('p1')" data-filter="p1" class="btn">第一处 菩提场</button>
+          <button onclick="setFilter('p2')" data-filter="p2" class="btn">第二处 普光明殿</button>
+          <button onclick="setFilter('p3')" data-filter="p3" class="btn">第三处 入法界</button>
+          <button onclick="toggleColMode()" id="colModeBtn" class="btn">栏位：体＋用全显</button>
+        </div>
+      </div>
+
+      <div class="scroll-x">
+        <table>
+          <thead>
+            <tr>
+              <th colspan="5">三处十会（纵轴坐标）</th>
+              <th colspan="3" class="col-ti" style="color:var(--c2)">本体（内在体性）</th>
+              <th colspan="3" class="col-yong" style="color:var(--c3)">力用（外显作用）</th>
+            </tr>
+            <tr>
+              <th>处</th><th>会场</th><th>三宝</th><th>阶段</th><th>位次</th>
+              <th class="col-ti">佛</th><th class="col-ti">法</th><th class="col-ti">僧</th>
+              <th class="col-yong">佛</th><th class="col-yong">法</th><th class="col-yong">僧</th>
+            </tr>
+          </thead>
+          <tbody id="matrixBody">
+            <tr data-place="p1" data-detail="p1" onclick="showDetail('p1')">
+              <td><b>第一处</b></td><td>菩提场</td><td style="color:var(--c1);font-weight:700">佛</td><td>—</td><td>如来地</td>
+              <td class="col-ti">世主妙严品</td><td class="col-ti">如来现相品</td><td class="col-ti">普贤三昧品</td>
+              <td class="col-yong">世界成就品</td><td class="col-yong">华藏世界品</td><td class="col-yong">毘卢遮那品</td>
+            </tr>
+            <tr data-place="p2" data-detail="p2-xin" onclick="showDetail('p2-xin')">
+              <td rowspan="11"><b>第二处</b></td><td rowspan="11">普<br>光<br>明<br>殿</td><td rowspan="11" style="color:var(--c2);font-weight:700">法</td>
+              <td>第一阶段</td><td>十信位</td>
+              <td class="col-ti highlight-yellow">如来名号品</td><td class="col-ti">四圣谛品</td><td class="col-ti">光明觉品</td>
+              <td class="col-yong">菩萨问明品</td><td class="col-yong">净行品</td><td class="col-yong">贤首品</td>
+            </tr>
+            <tr data-place="p2" data-detail="p2-zhu" onclick="showDetail('p2-zhu')">
+              <td rowspan="4">第二阶段</td><td rowspan="4">不共别教<br>四位行法</td>
+              <td class="col-ti highlight-yellow">昇须弥山顶品</td><td class="col-ti">须弥顶上偈赞品</td><td class="col-ti">十住品</td>
+              <td class="col-yong">梵行品</td><td class="col-yong">初发心功德品</td><td class="col-yong">明法品</td>
+            </tr>
+            <tr data-place="p2" data-detail="p2-xing" onclick="showDetail('p2-xing')">
+              <td class="col-ti">昇夜摩天宫品</td><td class="col-ti">夜摩宫中偈赞品</td><td class="col-ti">十行品</td>
+              <td colspan="3" class="col-yong">十无尽藏品</td>
+            </tr>
+            <tr data-place="p2" data-detail="p2-hui" onclick="showDetail('p2-hui')">
+              <td class="col-ti">昇兜率天宫品</td><td class="col-ti">兜率宫中偈赞品</td><td class="col-ti">十回向品</td>
+              <td colspan="3" class="col-yong" style="color:var(--mute);font-style:italic">（无独立力用品，转入十地）</td>
+            </tr>
+            <tr data-place="p2" data-detail="p2-di" onclick="showDetail('p2-di')">
+              <td colspan="6"><b>十地品</b>（体用合说 · 十地行法总成）</td>
+            </tr>
+            <tr data-place="p2" data-detail="p2-dengjue" onclick="showDetail('p2-dengjue')">
+              <td>第三阶段</td><td>等觉位</td>
+              <td class="col-ti">十定品</td><td class="col-ti">十通品</td><td class="col-ti">十忍品</td>
+              <td class="col-yong">阿僧祇品</td><td class="col-yong">如来寿量品</td><td class="col-yong">菩萨住处品</td>
+            </tr>
+            <tr data-place="p2" data-detail="p2-miaojue" onclick="showDetail('p2-miaojue')">
+              <td rowspan="5">第四阶段</td><td rowspan="2">妙觉位</td>
+              <td colspan="6" style="color:var(--mute);background:var(--soft)">（根本智行法的综合成就）</td>
+            </tr>
+            <tr data-place="p2" data-detail="p2-miaojue" onclick="showDetail('p2-miaojue')">
+              <td colspan="2">佛不思议法品</td><td colspan="2">如来十身相海品</td><td colspan="2">如来随好光明功德品</td>
+            </tr>
+            <tr data-place="p2" data-detail="p2-rulai" onclick="showDetail('p2-rulai')">
+              <td rowspan="3">如来地</td><td colspan="6">普贤行品</td>
+            </tr>
+            <tr data-place="p2" data-detail="p2-rulai" onclick="showDetail('p2-rulai')">
+              <td colspan="6">如来出现品</td>
+            </tr>
+            <tr data-place="p2" data-detail="p2-rulai" onclick="showDetail('p2-rulai')">
+              <td colspan="6">离世间品</td>
+            </tr>
+            <tr data-place="p3" data-detail="p3" onclick="showDetail('p3')">
+              <td rowspan="3"><b>第三处</b></td><td rowspan="3">入法界</td><td rowspan="3" style="color:var(--c3);font-weight:700">僧</td>
+              <td colspan="2" style="color:var(--c1);font-weight:600">佛</td><td colspan="6">世尊室罗筏国逝多林本会</td>
+            </tr>
+            <tr data-place="p3" data-detail="p3" onclick="showDetail('p3')">
+              <td colspan="2" style="color:var(--c2);font-weight:600">法</td><td colspan="6">文殊菩萨福城东大塔庙会</td>
+            </tr>
+            <tr data-place="p3" data-detail="p3" onclick="showDetail('p3')">
+              <td colspan="2" style="color:var(--c3);font-weight:600">僧</td><td colspan="6">善财童子五十三参入法界会</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="legend">
+        <span class="swatch"></span>
+        <span>黄色高亮（《如来名号品》《昇须弥山顶品》）：代表普光明殿串列经文中的<strong>「经首标记」</strong>，用来对齐阶段切换（如同数据传输中的帧头信号）。</span>
+      </div>
+
+      <div class="inspector">
+        <div class="ins-top">
+          <span id="insTitle" class="ins-title">点击上方表格任一行，查看该处的逻辑与出处</span>
+          <span id="insRef" class="ins-ref">KB 参考：28jiang13 / 28jiang14 / jiangyi9</span>
+        </div>
+        <p id="insBody" class="ins-body">
+          整张表把《八十华严》39 品压缩在一个统一的「空间（三处）× 次第（四阶段）× 体用（六品）」坐标系里。你可以点选「第一处 菩提场」看母模板，再点「第二处 普光明殿」各行看这个模板如何随修行阶段展开与收束。
+        </p>
+        <blockquote id="insQuote" class="ins-quote">
+          「前三品《世主妙嚴品》、《如來現相品》、《普賢三昧品》是以『本體』的形式演說自性地『佛法僧』，而《世界成就品》、《華藏世界品》、《毘盧遮那品》是以『力用』的形式演說自性地『佛法僧』。」——《总释二十八讲》第14讲
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- 3. Four-Step Logic -->
+    <section class="grid-2">
+      <div class="step-card">
+        <div class="step-tag" style="color:var(--c1)">STEP 01 · 三处不是地图</div>
+        <h3>为什么是「菩提场、普光明殿、入法界」？</h3>
+        <p>讲者指出，这三处不是地理坐标，而是众生生命中本自具足的<strong>「自性地佛法僧」</strong>三要素：<strong>菩提场（佛）</strong>是觉悟本源；<strong>普光明殿（法）</strong>是智慧光明与行法次第；<strong>入法界（僧）</strong>是走入世间一切法的清净实践。</p>
+        <div class="step-ref">出处：<a href="../jiang/huayan70/jiangyi25.html">华严七十讲 第25讲</a> · <a href="../kb/c/菩提场-普光明殿-入法界.html">概念卡</a></div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-tag" style="color:var(--c2)">STEP 02 · 六品母模板（2 × 3）</div>
+        <h3>为什么每一段几乎都排成「六列」？</h3>
+        <p>这是「<strong>体用 × 佛法僧</strong>」的乘积结构。前三品讲<strong>本体</strong>（佛/法/僧），后三品讲<strong>力用</strong>（佛/法/僧）。其中第 3 品（如《普贤三昧品》）是「由体生用」的枢纽。这个 6 品结构在十信、十住、等觉位中反复对齐重现。</p>
+        <div class="step-ref">出处：<a href="../jiang/huayan28/28jiang13.html">总释第13讲</a> · <a href="../jiang/huayan28/28jiang14.html">第14讲</a> · <a href="../jiang/huayan70/jiangyi9.html">七十讲第9讲</a></div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-tag" style="color:var(--c3)">STEP 03 · 普光明殿的「展开与收束」</div>
+        <h3>为什么十行、十地、妙觉会合并栏位？</h3>
+        <p>普光明殿分四阶段：<strong>十信</strong>（6品齐全）→ <strong>住行向地四位</strong>（十住6品齐全；十行力用收束为《十无尽藏品》；十回向后汇入《十地品》总成）→ <strong>等觉</strong>（恢复完整6品）→ <strong>妙觉/如来地</strong>（根本智综合成就，3品+3品收归一体）。</p>
+        <div class="step-ref">出处：<a href="../jiang/huayan28/28jiang18.html">总释第18讲</a> · <a href="../jiang/huayan70/jiangyi19.html">七十讲第19讲</a></div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-tag" style="color:var(--acc)">STEP 04 · 闭环回到入法界</div>
+        <h3>为什么最后又收归「佛、法、僧」三会？</h3>
+        <p>理论讲完必须回到生活现场。第三处《入法界品》本身也分成三会：<strong>世尊逝多林本会（佛）</strong>示现果德，<strong>文殊福城东大塔庙会（法）</strong>启发根本智，<strong>善财五十三参（僧）</strong>示范如何在世间百业中参学体证，完成从「一法」出发再回到「一法」的闭环。</p>
+        <div class="step-ref">出处：<a href="../kb/frameworks.html">框架索引</a> · <a href="../huayan/p39/index.html">第39品 入法界品</a></div>
+      </div>
+    </section>
+
+    <footer class="refs">
+      <strong>资料来源与 KB 索引（References）</strong>
+      <ul>
+        <li><a href="../jiang/huayan28/28jiang13.html">总释二十八讲 第13讲</a> / <a href="../jiang/huayan28/28jiang14.html">第14讲</a> / <a href="../jiang/huayan28/28jiang18.html">第18讲</a>：菩提场六品体用佛法僧结构、普光明殿四阶段六位行法总说。</li>
+        <li><a href="../jiang/huayan70/jiangyi7.html">华严七十讲 第7讲</a> / <a href="../jiang/huayan70/jiangyi9.html">第9讲</a> / <a href="../jiang/huayan70/jiangyi19.html">第19讲</a> / <a href="../jiang/huayan70/jiangyi25.html">第25讲</a>：普贤三昧生起后三品、经首标记对齐串列结构、十行力用合为十无尽藏品。</li>
+        <li><a href="../huayan/index.html">《大方广佛华严经》白话读本</a>：可直接对照三十九品经文。</li>
+      </ul>
+    </footer>
+  </div>
+
+  <script>
+    const DETAILS = {
+      'p1': {
+        title: '第一处 · 菩提场（佛 / 如来地）：全经的「六品母模板」',
+        ref: '28jiang13 · 28jiang14 · jiangyi7',
+        body: '第一处代表生命中「佛」（觉悟根源）的因素。这六品不是随便排的：前三品（世主妙严、如来现相、普贤三昧）演说自性地佛法僧的「本体」；第三品《普贤三昧品》是关键枢纽，由此生起后三品（世界成就、华藏世界、毘卢遮那）演说「力用」。后面普光明殿的各位次都照这个 2×3 模板展开。',
+        quote: '「前三品《世主妙嚴品》、《如來現相品》、《普賢三昧品》是以『本體』的形式演說自性地『佛法僧』，而《世界成就品》、《華藏世界品》、《毘盧遮那品》是以『力用』的形式演說自性地『佛法僧』。」——《总释二十八讲》第14讲'
+      },
+      'p2-xin': {
+        title: '第二处 · 普光明殿 · 第一阶段：十信位（黄色标记起点）',
+        ref: 'jiangyi9 · jiangyi25',
+        body: '十信位是进入普光明殿行法的第一阶段，完整复制了菩提场的「体3＋用3」六品结构。《如来名号品》（黄色标记）带有「经首」信号，标志从如来地转入修行者「十信」起点：先在本体侧认识名相、身心四圣谛、智慧觉照（光明觉）；再在力用侧起问明、净行、贤首之行。',
+        quote: '「普光明殿經文多理論性強，品很多，但因文字演說是串列，為劃分結構在每位行法第一品增加經首，使四個階段六位行法結構對齊。」——《华严七十讲》第25讲'
+      },
+      'p2-zhu': {
+        title: '第二处 · 普光明殿 · 第二阶段：十住位（黄色标记起点）',
+        ref: '28jiang14 · 28jiang18',
+        body: '进入「不共别教四位行法」（住、行、向、地 ＝ 四智行法）的第一位。《昇须弥山顶品》（黄色标记）再次出现经首标记，标志层次切换。本体三品（昇须弥、偈赞、十住）与力用三品（梵行、初发心功德、明法）依然严格保持六品对齐。',
+        quote: '「華嚴經四位行法是完整的四智法理論體系……六位行法分作四個階段：第一階段是十信位，第二階段是四智行法，第三階段是等覺位，第四階段是妙覺位。」——《总释二十八讲》第18讲'
+      },
+      'p2-xing': {
+        title: '第二处 · 普光明殿 · 第二阶段：十行位（力用收束为一品）',
+        ref: 'jiangyi19',
+        body: '十行位的「本体」侧依然保留完整三品（昇夜摩天宫、夜摩宫中偈赞、十行品），但「力用」侧不再拆成三品，而是收束合并为一品《十无尽藏品》，集中演说无尽的善根法藏。',
+        quote: '「本體部分的三品和十住位的前三品結構一致，但力用部分只有一品《十無盡藏品》。」——《华严七十讲》第19讲'
+      },
+      'p2-hui': {
+        title: '第二处 · 普光明殿 · 第二阶段：十回向位',
+        ref: '28jiang18 · jiangyi11',
+        body: '十回向位的本体侧保留三品（昇兜率天宫、兜率宫中偈赞、十回向品）；力用侧在本表中留空，因为其行法展开直接汇入下一行的《十地品》中。',
+        quote: '「華嚴不共別教四位行法（住、行、向、地）所在即出世間清淨處。」——《华严七十讲》第11讲'
+      },
+      'p2-di': {
+        title: '第二处 · 普光明殿 · 第二阶段：十地品（体用合说）',
+        ref: '28jiang18',
+        body: '《十地品》横跨本体与力用全部六栏，代表「不共别教四位行法」的总结与圆熟：前三位（住、行、向）逐层展开的体用功德，在此合成十地菩萨的完整阶梯。',
+        quote: '「從十住、十行、十迴向到十地，構成完整的四智行法理論體系。」——《总释二十八讲》第18讲'
+      },
+      'p2-dengjue': {
+        title: '第二处 · 普光明殿 · 第三阶段：等觉位（再次恢复完整六品）',
+        ref: '28jiang14 · 28jiang18',
+        body: '过了十地进入等觉位，结构再次清晰展开为完整的「体3＋用3」六品：本体侧是《十定》《十通》《十忍》，力用侧是《阿僧祇》《如来寿量》《菩萨住处》，与第一处菩提场、十信位遥相呼应。',
+        quote: '「十信、十住、等覺、妙覺的六品經文，和菩提場會六品經文，結構也是一樣的。」——《总释二十八讲》第14讲'
+      },
+      'p2-miaojue': {
+        title: '第二处 · 普光明殿 · 第四阶段：妙觉位（根本智行法的综合成就）',
+        ref: '28jiang18',
+        body: '到达妙觉位，不再分作「体3＋用3」的六格，而是合为三品（佛不思议法品、如来十身相海品、如来随好光明功德品），标记为「根本智行法的综合成就」——体用开始融为一体。',
+        quote: '「第四階段是妙覺位（及如來地），體用圓融，歸於根本智行法的綜合成就。」——《总释二十八讲》第18讲脉络'
+      },
+      'p2-rulai': {
+        title: '第二处 · 普光明殿 · 第四阶段：如来地（三品总归）',
+        ref: 'jiangyi9 · jiangyi25',
+        body: '《普贤行品》《如来出现品》《离世间品》三品横跨全栏，从普贤行、如来智慧出现（一切众生皆具如来智慧），到离世间菩萨行法，将普光明殿的全部理论收束圆满，准备衔接第三处《入法界品》。',
+        quote: '「十信位從生命本體生起，經四位行法與等覺，至妙覺、如來地又回到本體。」——《华严七十讲》第9讲'
+      },
+      'p3': {
+        title: '第三处 · 入法界（僧）：世尊 / 文殊 / 善财三会闭环',
+        ref: 'jiangyi25 · kb/frameworks',
+        body: '第三处代表「僧」（入世间一切法中清净自在）。整部《入法界品》本身又对应「佛、法、僧」三会：世尊逝多林本会（佛）、文殊菩萨福城东大塔庙会（法）、善财童子五十三参（僧），把前面建立的宏大理论彻底落实到具体的人间参学与生命实践中。',
+        quote: '「菩提場、普光明殿和入法界，是從生命一法生起的三處演說，是一法生起三法的演說模式。」——《华严七十讲》第25讲'
+      }
+    };
+
+    let colMode = 'both';
+
+    function showDetail(key) {
+      const d = DETAILS[key];
+      if (!d) return;
+      document.getElementById('insTitle').textContent = d.title;
+      document.getElementById('insRef').textContent = 'KB 出处：' + d.ref;
+      document.getElementById('insBody').textContent = d.body;
+      document.getElementById('insQuote').textContent = d.quote;
+      document.querySelectorAll('#matrixBody tr').forEach(tr => {
+        tr.classList.toggle('row-active', tr.dataset.detail === key);
+      });
+    }
+
+    function setFilter(f) {
+      document.querySelectorAll('.controls [data-filter]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === f);
+      });
+      document.querySelectorAll('#matrixBody tr').forEach(tr => {
+        tr.classList.toggle('dimmed', !(f === 'all' || tr.dataset.place === f));
+      });
+    }
+
+    function selectStage(stage) {
+      setFilter(stage);
+      if (stage === 'p1') showDetail('p1');
+      else if (stage === 'p2') showDetail('p2-xin');
+      else if (stage === 'p3') showDetail('p3');
+      else showDetail('p1');
+    }
+
+    function toggleColMode() {
+      const btn = document.getElementById('colModeBtn');
+      const tis = document.querySelectorAll('.col-ti');
+      const yongs = document.querySelectorAll('.col-yong');
+      if (colMode === 'both') {
+        colMode = 'ti';
+        btn.textContent = '栏位：仅高亮「本体」';
+        tis.forEach(el => el.classList.remove('dimmed'));
+        yongs.forEach(el => el.classList.add('dimmed'));
+      } else if (colMode === 'ti') {
+        colMode = 'yong';
+        btn.textContent = '栏位：仅高亮「力用」';
+        tis.forEach(el => el.classList.add('dimmed'));
+        yongs.forEach(el => el.classList.remove('dimmed'));
+      } else {
+        colMode = 'both';
+        btn.textContent = '栏位：体＋用全显';
+        tis.forEach(el => el.classList.remove('dimmed'));
+        yongs.forEach(el => el.classList.remove('dimmed'));
+      }
+    }
+  </script>
+</body>
+</html>

@@ -515,5 +515,10 @@ page("index.html", site_common.SITE, f"""<div class="hero"><h1>华严讲稿学�
 <a class="tile" href="wen/index.html"><b>答疑</b><span>{len(all_rows)} 篇，按分类与年份，可搜索标题</span></a>
 <a class="tile" href="kb/index.html"><b>概念</b><span>{len(cslug)} 个概念：讲者怎么说、各讲稿怎么讲、说法不一之处</span></a>
 <a class="tile" href="ai.html"><b>华严与AI</b><span>讲者怎么看人工智能，以及讲稿给训练AI的十七个启发：数据、学习方式、对齐、推理与检验、课程</span></a>
-<a class="tile" href="kb/frameworks.html"><b>框架</b><span>{len(fslug)} 个：六波罗蜜、三处十会、住行向地……成员与次序</span></a></div>""")
+<a class="tile" href="kb/frameworks.html"><b>框架</b><span>{len(fslug)} 个：六波罗蜜、三处十会、住行向地……成员与次序</span></a></div>
+<h2>结构图解与表格</h2>
+<table class="idx">
+<tr><th>图解 / 表格</th><th>涵盖范围</th><th>说明与出处</th></tr>
+<tr><td><a href="charts/huayan-sanchu-shihui.html"><b>华严经三处十会经文结构</b></a></td><td>八十华严三十九品</td><td>从「生命一法 → 三处（佛法僧）→ 本体/力用六品母模板」交互式图解，附《总释》《七十讲》出处</td></tr>
+</table>""")
 print(f"site: {n_lect} lecture pages, {len(all_rows)} Q&A titles ({n_digested} digested pages) in {len(groups)} groups; unmapped Q&A folders: {sorted(missing)}")
