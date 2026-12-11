@@ -152,11 +152,17 @@ def body_duidu(d, p, prev, nxt):
         uns = '<div class="unsure"><b>还没定论：</b><ul>' + "".join(f"<li>{H(x)}</li>" for x in d["unsure"]) + "</ul></div>"
     pager = ('<div class="pager"><span>' + (f'<a href="{prev["slug"]}.html">← 上一段</a>' if prev else "") + "</span><span>" +
              (f'<a href="{nxt["slug"]}.html">下一段 →</a>' if nxt else "") + "</span></div>")
+    ol_ = ""
+    if d.get("one_liner"):
+        o = d["one_liner"]
+        ol_ = (f'<div class="card"><b>💬 一句话大白话对照</b>'
+               f'<p><b>注家：</b>{H(o["trad"])}</p>'
+               f'<p><b>讲者：</b>{H(o["lecturer"])}</p></div>')
     return (f'<nav class="top"><a href="../amituo.html">阿弥陀经</a> · <a href="index.html">《阿弥陀经》轻松读</a> · <a href="terms.html">术语白话解</a><span>{p["order"]} / {len(PLAN)}</span></nav>'
             f'<h1>{H(d["title"])}</h1><p class="hook">{H(d["hook"])}</p>'
             f'<div class="sutra"><p class="cap">经文 · 鸠摩罗什译</p>{cap}</div>'
             f'<div class="surface"><span class="lab">字面意思（整理者的白话）</span>{H(d["surface"])}</div>'
-            f'{jzbar}<h2>🔑 先搞懂几个词</h2>{terms}'
+            f'{ol_}{jzbar}<h2>🔑 先搞懂几个词</h2>{terms}'
             f'<h2>📜 古来的注家怎么读</h2>{trad}'
             f'<h2>🎙 讲者怎么读</h2>{secs}'
             f'<h2>⚖️ 两边到底差在哪</h2>{cmp_}'
