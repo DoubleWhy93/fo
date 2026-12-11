@@ -53,6 +53,7 @@ h2[id]{scroll-margin-top:4.5rem}
 .ai-say b{color:var(--acc)}.ai-h,.ai-m{padding:.5rem .9rem;margin:.5rem 0;border-radius:6px;border:1px dashed var(--line)}
 .ai-h b,.ai-m b{color:var(--mute)}.ai-think{font-size:.95rem;color:var(--mute);margin:.6rem 0 0}
 .auto{font-size:.82rem;color:var(--mute);border-left:3px solid var(--line);padding-left:.7rem;margin:1rem 0}
+a.term-ref{text-decoration:underline dotted;text-underline-offset:3px}
 """
 
 
@@ -177,3 +178,45 @@ def bar(depth=1, on=""):
 def crumb(items, depth=1):
     """items: [(label, href or None)]; href relative to the page"""
     return '<div class="crumb">' + " › ".join(f'<a href="{h}">{H(l)}</a>' if h else H(l) for l, h in items) + "</div>"
+
+
+AMITUO_TERMS = [
+    ("华严不共别教", "bugong-biejiao"),
+    ("不共法别教", "bugong-biejiao"),
+    ("不共别教", "bugong-biejiao"),
+    ("共法别教", "gongfa-biejiao"),
+    ("证诸法不空", "bukong"),
+    ("诸法不空", "bukong"),
+    ("证诸法空", "kong"),
+    ("诸法空", "kong"),
+    ("权教", "quanjiao"),
+    ("别教", "biejiao"),
+    ("圆教", "yuanjiao"),
+]
+_TERM_MAP = dict(AMITUO_TERMS)
+_TERM_RE = re.compile("|".join(re.escape(k) for k, _ in AMITUO_TERMS))
+_SKIP_TAGS = {"a", "h1", "h2", "h3", "title", "summary", "script", "style", "code"}
+
+
+def link_terms(html_str, terms_url):
+    """Link 阿弥陀经 core terminology occurrences in HTML text nodes (skipping existing links, headings, etc.)."""
+    parts = re.split(r"(<[^>]+>)", html_str)
+    skip = []
+    out = []
+    for p in parts:
+        if p.startswith("<"):
+            m = re.match(r"^<(/?)([a-zA-Z0-9]+)", p)
+            if m and not p.endswith("/>"):
+                closing, tag = bool(m.group(1)), m.group(2).lower()
+                if tag in _SKIP_TAGS:
+                    if not closing:
+                        skip.append(tag)
+                    elif tag in skip:
+                        skip.pop()
+            out.append(p)
+        elif not skip:
+            out.append(_TERM_RE.sub(lambda m: f'<a class="term-ref" href="{terms_url}#{_TERM_MAP[m.group(0)]}" title="看「{m.group(0)}」白话解">{m.group(0)}</a>', p))
+        else:
+            out.append(p)
+    return "".join(out)
+

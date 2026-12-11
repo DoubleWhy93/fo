@@ -118,14 +118,14 @@ def build():
             openq = "<h2>留待核对</h2><ul class=\"open\">" + "".join(f"<li>{H(x)}</li>" for x in d["open_questions"]) + "</ul>"
         pager = '<div class="pager"><span>' + (f'<a href="{prev["slug"]}.html">← {H(S(prev["title_trad"]))}</a>' if prev else "") + \
                 '</span><span>' + (f'<a href="{nxt["slug"]}.html">{H(S(nxt["title_trad"]))} →</a>' if nxt else "") + "</span></div>"
-        body = (f'<nav class="top"><a href="../amituo.html">阿弥陀经</a> · <a href="index.html">《佛说阿弥陀经》讲解</a><span>{p["order"]} / {len(order)}</span></nav>'
+        body = (f'<nav class="top"><a href="../amituo.html">阿弥陀经</a> · <a href="index.html">《佛说阿弥陀经》讲解</a> · <a href="../amtj-easy/terms.html">术语白话解</a><span>{p["order"]} / {len(order)}</span></nav>'
                 f'<p class="kicker">{H(d.get("kicker", "佛说阿弥陀经"))}</p><h1>{H(d["title"])}</h1>'
                 f'<p class="lead">{segs(d["lead"])}</p>'
                 f'<div class="sutra"><p class="cap">经文 · 鸠摩罗什译（CBETA T12n0366）</p>{cap}</div>'
                 f'<div class="tldr"><b>一句话</b>{H(d["tldr"])}</div>{cov}'
                 + "".join(render_block(b) for b in d["blocks"]) + openq + pager +
                 '<p class="note">本页的讲解全部取自公开发布的《佛说阿弥陀经大义》及相关讲稿与答疑；引文逐字核对原稿，右上角小字为出处。这是学习整理，不是新的讲解。</p>')
-        open(f"{OUT}/{p['slug']}.html", "w", encoding="utf8").write(shell(f"{d['title']} · 佛说阿弥陀经讲解", body))
+        open(f"{OUT}/{p['slug']}.html", "w", encoding="utf8").write(shell(f"{d['title']} · 佛说阿弥陀经讲解", site_common.link_terms(body, "../amtj-easy/terms.html")))
     toc = "".join(
         f'<li><span class="n">{p["order"]}.</span><a href="{p["slug"]}.html">{H(pages[p["slug"]]["title"])}</a>'
         f'<span class="badge">{H(COVER[pages[p["slug"]]["coverage"]]) or "有讲稿"}</span><span class="t">{H(pages[p["slug"]]["tldr"])}</span></li>'

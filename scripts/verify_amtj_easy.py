@@ -82,6 +82,16 @@ def check_duidu(d, errs, min_lect=1000):
         quotes(errs, f"trad.paras[{j}].quotes", p.get("quotes"))
         if not any(CLASSIC(q.get("src")) for q in p.get("quotes", [])):
             errs.append(f"trad.paras[{j}]: needs a quote from a classic text (classics/...)")
+        m = p.get("more")
+        if m:   # optional plain-language unpacking of a dense 注疏 paragraph
+            lim(errs, f"trad.paras[{j}].more.title", m.get("title"), 20)
+            mps = m.get("paras", []) + m.get("after", [])
+            if not 1 <= len(mps) <= 8: errs.append(f"trad.paras[{j}].more: need 1-8 paras, got {len(mps)}")
+            for k, t in enumerate(mps):
+                lim(errs, f"trad.paras[{j}].more.paras[{k}]", t, 300, 20)
+            rows = m.get("rows", [])
+            if rows and (len(rows) > 6 or len({len(r) for r in rows}) != 1):
+                errs.append(f"trad.paras[{j}].more.rows: up to 6 rows, all the same width")
     secs = d.get("sections", [])
     if not 3 <= len(secs) <= 6: errs.append(f"sections: need 3-6, got {len(secs)}")
     lect = 0

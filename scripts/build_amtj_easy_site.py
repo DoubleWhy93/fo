@@ -107,8 +107,22 @@ def notes_html(ns):
                    f'<p>{H(n["note"])}</p><span class="src">依据：{H(n["basis"])}</span></div>' for n in ns)
 
 
+def more_html(m):
+    """注疏段下面可选的“慢慢拆开看”：把一段浓缩的注疏用大白话、比方展开讲；rows 是可选的小对照表（首行为表头）"""
+    if not m:
+        return ""
+    ps = "".join(f"<p>{H(t)}</p>" for t in m["paras"])
+    tb = ""
+    if m.get("rows"):
+        head, *body = m["rows"]
+        tb = ('<table class="cmp"><tr>' + "".join(f"<th>{H(c)}</th>" for c in head) + "</tr>"
+              + "".join("<tr>" + "".join(f"<td>{H(c)}</td>" for c in r) + "</tr>" for r in body) + "</table>")
+    after = "".join(f"<p>{H(t)}</p>" for t in m.get("after", []))
+    return f'<div class="story"><b>🔍 {H(m["title"])}</b>{ps}{tb}{after}</div>'
+
+
 def paras_html(ps):
-    return "".join(f"<p>{H(p['t'])}</p>{quotes_html(p.get('quotes'))}" for p in ps)
+    return "".join(f"<p>{H(p['t'])}</p>{quotes_html(p.get('quotes'))}{more_html(p.get('more'))}" for p in ps)
 
 
 def body_duidu(d, p, prev, nxt):
@@ -138,7 +152,7 @@ def body_duidu(d, p, prev, nxt):
         uns = '<div class="unsure"><b>还没定论：</b><ul>' + "".join(f"<li>{H(x)}</li>" for x in d["unsure"]) + "</ul></div>"
     pager = ('<div class="pager"><span>' + (f'<a href="{prev["slug"]}.html">← 上一段</a>' if prev else "") + "</span><span>" +
              (f'<a href="{nxt["slug"]}.html">下一段 →</a>' if nxt else "") + "</span></div>")
-    return (f'<nav class="top"><a href="../amituo.html">阿弥陀经</a> · <a href="index.html">《阿弥陀经》轻松读</a><span>{p["order"]} / {len(PLAN)}</span></nav>'
+    return (f'<nav class="top"><a href="../amituo.html">阿弥陀经</a> · <a href="index.html">《阿弥陀经》轻松读</a> · <a href="terms.html">术语白话解</a><span>{p["order"]} / {len(PLAN)}</span></nav>'
             f'<h1>{H(d["title"])}</h1><p class="hook">{H(d["hook"])}</p>'
             f'<div class="sutra"><p class="cap">经文 · 鸠摩罗什译</p>{cap}</div>'
             f'<div class="surface"><span class="lab">字面意思（整理者的白话）</span>{H(d["surface"])}</div>'
@@ -165,7 +179,7 @@ def build():
         prev = order[i - 1] if i else None
         nxt = order[i + 1] if i + 1 < len(order) else None
         if d.get("format") == "duidu":
-            open(f"{OUT}/{p['slug']}.html", "w", encoding="utf8").write(shell(f"{d['title']} · 阿弥陀经轻松读", body_duidu(d, p, prev, nxt)))
+            open(f"{OUT}/{p['slug']}.html", "w", encoding="utf8").write(shell(f"{d['title']} · 阿弥陀经轻松读", site_common.link_terms(body_duidu(d, p, prev, nxt), "terms.html")))
             continue
         cap = "".join(f"<p>{H(S(e['text']))}</p>" for e in p["sutra_excerpts"])
         terms = "".join(f'<div class="card"><b>{H(t["term"])}</b><p>{H(t["plain"])}</p>{quotes_html(t.get("quotes"))}</div>' for t in d["terms"])
@@ -192,7 +206,7 @@ def build():
             uns = '<div class="unsure"><b>还没定论：</b><ul>' + "".join(f"<li>{H(x)}</li>" for x in d["unsure"]) + "</ul></div>"
         pager = ('<div class="pager"><span>' + (f'<a href="{prev["slug"]}.html">← 上一段</a>' if prev else "") + "</span><span>" +
                  (f'<a href="{nxt["slug"]}.html">下一段 →</a>' if nxt else "") + "</span></div>")
-        body = (f'<nav class="top"><a href="../amituo.html">阿弥陀经</a> · <a href="index.html">《阿弥陀经》轻松读</a><span>{p["order"]} / {len(PLAN)}</span></nav>'
+        body = (f'<nav class="top"><a href="../amituo.html">阿弥陀经</a> · <a href="index.html">《阿弥陀经》轻松读</a> · <a href="terms.html">术语白话解</a><span>{p["order"]} / {len(PLAN)}</span></nav>'
                 f'<h1>{H(d["title"])}</h1><p class="hook">{H(d["hook"])}</p>'
                 f'<div class="sutra"><p class="cap">经文 · 鸠摩罗什译</p>{cap}</div>'
                 f'<div class="surface"><span class="lab">字面意思（整理者的白话，不是讲者原话）</span>{H(d["surface"])}</div>'
@@ -201,16 +215,40 @@ def build():
                 f'<p class="take">✨ {H(d["takeaway"])}</p>{uns}'
                 f'<p class="more"><a href="../amtj/{p["slug"]}.html">想看更完整的讲解（含全部原文引用）→</a></p>{pager}'
                 '<p class="note">本页是对讲稿的白话整理，“讲者”指《佛说阿弥陀经大义》的讲者；所有“看讲者原话”都可回查原稿。</p>')
-        open(f"{OUT}/{p['slug']}.html", "w", encoding="utf8").write(shell(f"{d['title']} · 阿弥陀经轻松读", body))
+        open(f"{OUT}/{p['slug']}.html", "w", encoding="utf8").write(shell(f"{d['title']} · 阿弥陀经轻松读", site_common.link_terms(body, "terms.html")))
     toc = "".join(
         f'<li><a href="{p["slug"]}.html">{p["order"]}. {H(pages[p["slug"]]["title"])}</a>'
         f'<span class="h">{H(pages[p["slug"]]["hook"][:70])}…</span></li>' for p in order)
     body = ('<h1>《阿弥陀经》轻松读</h1>'
             '<p class="hook">不用先懂术语。每一段先看经文和白话，再把古来注家怎么读、讲者怎么读摆在一起，看两边差在哪、讲者的说法站不站得住。注疏原文都取自 CBETA，点开就能核对。</p>'
+            '<div class="card"><b>📖 核心术语白话解（权教 · 别教 · 圆教 · 空与不空）</b>'
+            '<p>读讲解时遇到这些常出现的词，点进<a href="terms.html">术语白话解</a>，用数轴、盖楼和弹钢琴的比喻一次看懂。</p></div>'
             f'<ol class="toc">{toc}</ol>'
             '<p class="note">想要逐字可查、更完整的版本，请看<a href="../amtj/index.html">详细讲解</a>。经文：鸠摩罗什译，CBETA T12n0366；讲解取自《佛说阿弥陀经大义》及相关讲稿与答疑，版权归原作者。</p>')
     open(f"{OUT}/index.html", "w", encoding="utf8").write(shell("《阿弥陀经》轻松读", body))
-    print(f"built {len(order)} pages + index -> {OUT}/")
+    build_terms()
+    print(f"built {len(order)} pages + index + terms -> {OUT}/")
+
+
+def build_terms():
+    td = json.load(open("content/amtj-easy/terms.json", encoding="utf8"))
+    jump = " · ".join(f'<a href="#{H(e["id"])}">{H(e["term"])}</a>' for e in td["entries"]) + ' · <a href="#cmp">讲法对比</a>'
+    secs = []
+    for e in td["entries"]:
+        ps = "".join(f"<p>{H(p)}</p>" for p in e["plain"])
+        subs = "".join(f'<div class="card" id="{H(s["id"])}"><b>{H(s["term"])}</b><p>{H(s["plain"])}</p></div>' for s in e.get("sub", []))
+        secs.append(f'<h2 id="{H(e["id"])}">{H(e["term"])}</h2><p class="who">{H(e["short"])}</p>{ps}{subs}{quotes_html(e.get("quotes"))}')
+    c = td["compare"]
+    head, *rows = c["rows"]
+    tb = ('<table class="cmp"><tr>' + "".join(f"<th>{H(x)}</th>" for x in head) + "</tr>"
+          + "".join("<tr>" + "".join(f"<td>{H(x)}</td>" for x in r) + "</tr>" for r in rows) + "</table>")
+    body = (f'<nav class="top"><a href="../amituo.html">阿弥陀经</a> · <a href="index.html">《阿弥陀经》轻松读</a></nav>'
+            f'<h1>{H(td["title"])}</h1><p class="hook">{H(td["hook"])}</p>'
+            f'<nav class="jump">{jump}</nav>'
+            + "".join(secs)
+            + f'<h2 id="cmp">{H(c["title"])}</h2><div class="mine">{tb}</div>'
+            + '<p class="note">本页整理自本站知识库（《阿弥陀经大义》《华严经总释》《二十八讲》《七十讲》及答疑），点每节下方的“看讲者原话”可回查出处。</p>')
+    open(f"{OUT}/terms.html", "w", encoding="utf8").write(shell(td["title"], body))
 
 
 if __name__ == "__main__":

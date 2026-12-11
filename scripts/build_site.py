@@ -403,7 +403,7 @@ for i, s in enumerate(AM):
                 "qa": "《佛说阿弥陀经大义》没有逐句讲到这一段；这里的解释来自其他讲稿与答疑，是讲者的总体说法，不是逐句讲解。"}[sc]
     body = reader_body(d, s, "../", crumb, f"佛说阿弥陀经 · 第 {i + 1}/{len(AM)} 段", more + nav,
                        "白话是整理者依经文字面所作的翻译；“它在说什么”与“讲稿怎么读”只取自华严书院《佛说阿弥陀经大义》及相关讲稿、答疑，每段都可点「原文」查看出处。经文：CBETA T12n0366，鸠摩罗什译。", cov_text)
-    page(f"amituo/{s['seg']}.html", f"{d['title']} · 佛说阿弥陀经", body, "阿弥陀经")
+    page(f"amituo/{s['seg']}.html", f"{d['title']} · 佛说阿弥陀经", site_common.link_terms(body, "../amtj-easy/terms.html"), "阿弥陀经")
     hy_rows.append([f"amituo/{s['seg']}.html", d["title"], "阿弥陀经", d["hook"]])
 
 # ---------- 阿弥陀经
@@ -422,7 +422,8 @@ page("amituo.html", "佛说阿弥陀经", f"""<h1>《佛说阿弥陀经》</h1>
 <p class="lead">鸠摩罗什译。全经分 {len(PLAN)} 段，每段先列经文，再依《佛说阿弥陀经大义》及相关讲稿、答疑讲解。</p>
 <div class="grid"><a class="tile" href="amtj-easy/index.html"><b>轻松读</b><span>注家和讲者对着读；不用先懂术语</span></a>
 <a class="tile" href="amtj/index.html"><b>详细讲解</b><span>逐段对照，引文逐字可查</span></a>
-<a class="tile" href="jiang/amtj/index.html"><b>《佛说阿弥陀经大义》讲稿</b><span>按讲浏览原讲稿的整理</span></a></div>
+<a class="tile" href="jiang/amtj/index.html"><b>《佛说阿弥陀经大义》讲稿</b><span>按讲浏览原讲稿的整理</span></a>
+<a class="tile" href="amtj-easy/terms.html"><b>术语白话解</b><span>权教、别教、圆教、空与不空，一次看懂</span></a></div>
 <h2>经文全文</h2><p class="conf">点每段下方的链接看这一段的讲解。经文取自 CBETA T12n0366。</p>{"".join(psg)}""", "阿弥陀经")
 
 # ---------- 华严与AI (content/ai/page.json; quotes checked by scripts/verify_ai_page.py)
